@@ -1,0 +1,2535 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="IUKBOT: OSINT and recon automation (free and open source, AGPLv3). Modified fork of BBOT." name="description"/>
+<meta content="Iqbal Uddin Khan" name="author"/>
+<link href="https://iqbalsound.github.io/iukbot/scanning/presets_list/" rel="canonical"/>
+<link href="../presets/" rel="prev"/>
+<link href="../events/" rel="next"/>
+<link href="../../favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>List of Presets - IUKBOT Docs</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/_mkdocstrings.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../../assets/stylesheets/extra-style.uve_7j1f.min.css" rel="stylesheet"/></head>
+<body data-md-color-accent="deep-orange" data-md-color-primary="black" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#baddns">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="IUKBOT Docs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            IUKBOT Docs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              List of Presets
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-hidden="true" class="md-option" data-md-color-accent="deep-orange" data-md-color-media="" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+  User Manual
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../dev/">
+          
+  
+  
+  Developer Manual
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="IUKBOT Docs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+    IUKBOT Docs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    User Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    User Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_1" id="__nav_1_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how_it_works/">
+<span class="md-ellipsis">
+    
+  
+    How it Works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../comparison/">
+<span class="md-ellipsis">
+    
+  
+    Comparison to Other Tools
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Scanning
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanning
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    
+  
+    Scanning Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2_2" id="__nav_1_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_1_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Presets
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../presets/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    List of Presets
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    List of Presets
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#baddns">
+<span class="md-ellipsis">
+      
+        baddns
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#baddns-heavy">
+<span class="md-ellipsis">
+      
+        baddns-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cloud-enum">
+<span class="md-ellipsis">
+      
+        cloud-enum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#code-enum">
+<span class="md-ellipsis">
+      
+        code-enum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#dotnet-audit">
+<span class="md-ellipsis">
+      
+        dotnet-audit
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#email-enum">
+<span class="md-ellipsis">
+      
+        email-enum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#fast">
+<span class="md-ellipsis">
+      
+        fast
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#iis-shortnames">
+<span class="md-ellipsis">
+      
+        iis-shortnames
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#js-audit">
+<span class="md-ellipsis">
+      
+        js-audit
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#kitchen-sink">
+<span class="md-ellipsis">
+      
+        kitchen-sink
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lightfuzz">
+<span class="md-ellipsis">
+      
+        lightfuzz
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lightfuzz-heavy">
+<span class="md-ellipsis">
+      
+        lightfuzz-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lightfuzz-light">
+<span class="md-ellipsis">
+      
+        lightfuzz-light
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lightfuzz-max">
+<span class="md-ellipsis">
+      
+        lightfuzz-max
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#lightfuzz-xss">
+<span class="md-ellipsis">
+      
+        lightfuzz-xss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei">
+<span class="md-ellipsis">
+      
+        nuclei
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei-budget">
+<span class="md-ellipsis">
+      
+        nuclei-budget
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei-heavy">
+<span class="md-ellipsis">
+      
+        nuclei-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei-new">
+<span class="md-ellipsis">
+      
+        nuclei-new
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei-recommended">
+<span class="md-ellipsis">
+      
+        nuclei-recommended
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nuclei-technology">
+<span class="md-ellipsis">
+      
+        nuclei-technology
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#paramminer">
+<span class="md-ellipsis">
+      
+        paramminer
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#paramminer-heavy">
+<span class="md-ellipsis">
+      
+        paramminer-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#spider">
+<span class="md-ellipsis">
+      
+        spider
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#spider-heavy">
+<span class="md-ellipsis">
+      
+        spider-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#subdomain-enum">
+<span class="md-ellipsis">
+      
+        subdomain-enum
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#tech-detect">
+<span class="md-ellipsis">
+      
+        tech-detect
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#virtualhost">
+<span class="md-ellipsis">
+      
+        virtualhost
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#virtualhost-heavy">
+<span class="md-ellipsis">
+      
+        virtualhost-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#waf-bypass">
+<span class="md-ellipsis">
+      
+        waf-bypass
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wayback">
+<span class="md-ellipsis">
+      
+        wayback
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#wayback-heavy">
+<span class="md-ellipsis">
+      
+        wayback-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web">
+<span class="md-ellipsis">
+      
+        web
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web-heavy">
+<span class="md-ellipsis">
+      
+        web-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web-screenshots">
+<span class="md-ellipsis">
+      
+        web-screenshots
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#webbrute">
+<span class="md-ellipsis">
+      
+        webbrute
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#webbrute-heavy">
+<span class="md-ellipsis">
+      
+        webbrute-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#table-of-default-presets">
+<span class="md-ellipsis">
+      
+        Table of Default Presets
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../events/">
+<span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../output/">
+<span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tips_and_tricks/">
+<span class="md-ellipsis">
+    
+  
+    Tips and Tricks
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../advanced/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Usage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../configuration/">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../scan_sanity/">
+<span class="md-ellipsis">
+    
+  
+    Scan Sanity
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/list_of_modules/">
+<span class="md-ellipsis">
+    
+  
+    List of Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/internal_modules/">
+<span class="md-ellipsis">
+    
+  
+    Internal Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/nuclei/">
+<span class="md-ellipsis">
+    
+  
+    Nuclei
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/wayback/">
+<span class="md-ellipsis">
+    
+  
+    Wayback
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/custom_yara_rules/">
+<span class="md-ellipsis">
+    
+  
+    Custom YARA Rules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/lightfuzz/">
+<span class="md-ellipsis">
+    
+  
+    Lightfuzz
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/webbrute/">
+<span class="md-ellipsis">
+    
+  
+    Webbrute
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.1_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    3.0 → 3.1 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.0_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    2.x → 3.0 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../contribution/">
+<span class="md-ellipsis">
+    
+  
+    Contribution
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../release_history/">
+<span class="md-ellipsis">
+    
+  
+    Release History
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../troubleshooting/">
+<span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/">
+<span class="md-ellipsis">
+    
+  
+    Development Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/dev_environment/">
+<span class="md-ellipsis">
+    
+  
+    Setting Up a Dev Environment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core_dependencies/">
+<span class="md-ellipsis">
+    
+  
+    Core Dependencies
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/architecture/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOT Internal Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/module_howto/">
+<span class="md-ellipsis">
+    
+  
+    How to Write a IUKBOT Module
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/preset_validation/">
+<span class="md-ellipsis">
+    
+  
+    Validating &amp; Inspecting Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/tests/">
+<span class="md-ellipsis">
+    
+  
+    Unit Tests
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/discord_bot/">
+<span class="md-ellipsis">
+    
+  
+    Discord Bot Example
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Code Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/scanner/">
+<span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/presets/">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/event/">
+<span class="md-ellipsis">
+    
+  
+    Event
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/target/">
+<span class="md-ellipsis">
+    
+  
+    Target
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/basemodule/">
+<span class="md-ellipsis">
+    
+  
+    BaseModule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOTCore
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9_7" id="__nav_2_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Helpers
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_2_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Helpers
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/command/">
+<span class="md-ellipsis">
+    
+  
+    Command
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/interactsh/">
+<span class="md-ellipsis">
+    
+  
+    Interactsh
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/misc/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/web/">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/wordcloud/">
+<span class="md-ellipsis">
+    
+  
+    Word Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1>List of Presets</h1>
+<p>Below is a list of every default IUKBOT preset, including its YAML.</p>
+<!-- IUKBOT PRESET YAML -->
+<h2 id="baddns"><strong>baddns</strong></h2>
+<p>Check for subdomain takeovers and other DNS issues.</p>
+<details class="note">
+<summary><code>baddns.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/baddns.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Check for subdomain takeovers and other DNS issues.</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">baddns</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">baddns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">CNAME</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">MX</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">TXT</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">DELEGATION</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_severity</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">LOW</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_confidence</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">MEDIUM</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="baddns-heavy"><strong>baddns-heavy</strong></h2>
+<p>Run all baddns modules and submodules.</p>
+<details class="note">
+<summary><code>baddns-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/baddns-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run all baddns modules and submodules.</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">baddns</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">baddns_zone</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">baddns_direct</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">baddns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">CNAME</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">NS</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">MX</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">TXT</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">references</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">DMARC</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">SPF</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">MTA-STS</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">WILDCARD</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">DELEGATION</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_severity</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">INFO</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_confidence</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">UNKNOWN</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">baddns_zone</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_severity</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">INFO</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_confidence</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">UNKNOWN</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">baddns_direct</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_severity</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">INFO</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_confidence</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">UNKNOWN</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="cloud-enum"><strong>cloud-enum</strong></h2>
+<p>Enumerate cloud resources such as storage buckets, etc.</p>
+<details class="note">
+<summary><code>cloud-enum.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/cloud-enum.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Enumerate cloud resources such as storage buckets, etc.</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cloud-enum</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="code-enum"><strong>code-enum</strong></h2>
+<p>Enumerate Git repositories, Docker images, etc.</p>
+<details class="note">
+<summary><code>code-enum.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/code-enum.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Enumerate Git repositories, Docker images, etc.</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">code-enum</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="dotnet-audit"><strong>dotnet-audit</strong></h2>
+<p>Comprehensive scan for all IIS/.NET specific modules and module settings</p>
+<details class="note">
+<summary><code>dotnet-audit.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/dotnet-audit.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Comprehensive scan for all IIS/.NET specific modules and module settings</span>
+
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iis-shortnames</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">badsecrets</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webbrute_shortnames</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webbrute</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">telerik</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ajaxpro</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">dotnetnuke</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">aspnet_bin_exposure</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webbrute</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">extensions</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">asp,aspx,ashx,asmx,ascx</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">ignore_case</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webbrute_shortnames</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">find_subwords</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">telerik</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">rau_confirm_version</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Identify the exact Telerik version by uploading a benign 1-byte file</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">include_subdirs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Run against every directory, not the default first received URL per-host</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="email-enum"><strong>email-enum</strong></h2>
+<p>Enumerate email addresses from APIs, web crawling, etc.</p>
+<details class="note">
+<summary><code>email-enum.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/email-enum.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Enumerate email addresses from APIs, web crawling, etc.</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">email-enum</span>
+
+<span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">emails</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="fast"><strong>fast</strong></h2>
+<p>Scan only the provided targets as fast as possible - no extra discovery</p>
+<details class="note">
+<summary><code>fast.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/fast.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Scan only the provided targets as fast as possible - no extra discovery</span>
+
+<span style="color: #7EE787">exclude_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">excavate</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># only scan the exact targets specified</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">scope</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">strict</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># speed up dns resolution by doing A/AAAA only - not MX/NS/SRV/etc</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">dns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">minimal</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># essential speculation only</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">speculate</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">essential_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="iis-shortnames"><strong>iis-shortnames</strong></h2>
+<p>Recursively enumerate IIS shortnames</p>
+<details class="note">
+<summary><code>iis-shortnames.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/iis-shortnames.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Recursively enumerate IIS shortnames</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iis-shortnames</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">iis_shortnames</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># exploit the vulnerability</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">detect_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="js-audit"><strong>js-audit</strong></h2>
+<p>Hunt for leaked credentials and vulnerable libraries in client-side JavaScript</p>
+<details class="note">
+<summary><code>js-audit.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/js-audit.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Hunt for leaked credentials and vulnerable libraries in client-side JavaScript</span>
+
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">trufflehog</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">badsecrets</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">retirejs</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">robots</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">js_unpacker</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">trufflehog</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">only_verified</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">robots</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">include_sitemap</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">archive</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="kitchen-sink"><strong>kitchen-sink</strong></h2>
+<p>Everything everywhere all at once</p>
+<details class="note">
+<summary><code>kitchen-sink.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/kitchen-sink.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Everything everywhere all at once</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cloud-enum</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">code-enum</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">email-enum</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">spider</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">paramminer</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webbrute</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web-screenshots</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">baddns-heavy</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">dnsbrute</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">recursive_mutations</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">dnscommonsrv</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">recursive_mutations</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webbrute</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">parameters</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">archive</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="lightfuzz"><strong>lightfuzz</strong></h2>
+<p>Default fuzzing: all 9 submodules (cmdi, crypto, path, serial, sqli, ssti, xss, esi, ssrf) plus companion modules (badsecrets, hunt, reflected_parameters). POST fuzzing disabled but try_post_as_get enabled, so POST params are retested as GET. On WAF-tagged hosts, only request-body parameters are fuzzed, and only if the WAF doesn't block them or nowafpls body padding gets them past it.</p>
+<details class="note">
+<summary><code>lightfuzz.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/lightfuzz.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Default</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">all</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">9</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">submodules</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(cmdi,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">crypto,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">path,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">serial,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">sqli,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">ssti,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">xss,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">esi,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">ssrf)</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">plus</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">companion</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">modules</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(badsecrets,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">hunt,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">reflected_parameters).</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">disabled</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">but</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">try_post_as_get</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enabled,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">so</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">params</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">retested</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">as</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">GET.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">On</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF-tagged</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">hosts,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">request-body</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameters</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzed,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">if</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">doesn't</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">block</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">them</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">or</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">nowafpls</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">body</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">padding</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">gets</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">them</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">past</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">it."</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">lightfuzz-light</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">badsecrets</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">hunt</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nowafpls</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">reflected_parameters</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">lightfuzz</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">cmdi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">crypto</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">path</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">serial</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">sqli</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssti</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">xss</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">esi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssrf</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">try_post_as_get</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">try_bypasses</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="lightfuzz-heavy"><strong>lightfuzz-heavy</strong></h2>
+<p>Aggressive fuzzing: everything in lightfuzz, plus paramminer brute-force parameter discovery (headers, GET params, cookies), POST request fuzzing enabled, try_get_as_post enabled (GET params retested as POST), and robots.txt parsing. On WAF-tagged hosts, only request-body parameters are fuzzed, and only if the WAF doesn't block them or nowafpls body padding gets them past it.</p>
+<details class="note">
+<summary><code>lightfuzz-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/lightfuzz-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Aggressive</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">everything</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">in</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">lightfuzz,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">plus</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">paramminer</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">brute-force</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameter</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">discovery</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(headers,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">GET</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">params,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">cookies),</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">request</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enabled,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">try_get_as_post</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enabled</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(GET</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">params</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">retested</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">as</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST),</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">robots.txt</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parsing.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">On</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF-tagged</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">hosts,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">request-body</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameters</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzed,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">if</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">doesn't</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">block</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">them</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">or</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">nowafpls</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">body</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">padding</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">gets</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">them</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">past</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">it."</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">lightfuzz</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web-paramminer</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">robots</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">lightfuzz</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">cmdi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">crypto</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">path</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">serial</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">sqli</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssti</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">xss</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">esi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssrf</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">disable_post</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">try_post_as_get</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">try_get_as_post</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">parameters</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="lightfuzz-light"><strong>lightfuzz-light</strong></h2>
+<p>Minimal fuzzing: only path traversal, SQLi, and XSS submodules. No POST requests. No companion modules. Safest option for running alongside larger scans with minimal overhead.</p>
+<details class="note">
+<summary><code>lightfuzz-light.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/lightfuzz-light.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Minimal</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">path</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">traversal,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">SQLi,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">XSS</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">submodules.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">No</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">requests.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">No</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">companion</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">modules.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">Safest</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">option</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">for</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">running</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">alongside</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">larger</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">scans</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">with</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">minimal</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">overhead."</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">lightfuzz</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">url_querystring_remove</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># don't strip off the querystring (IUKBOT normally does this; but lightfuzz needs it)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">url_querystring_collapse</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># in cases where the same parameter has multiple values, collapse them into a single parameter to save on fuzzing attempts</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">lightfuzz</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">path</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">sqli</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">xss</span><span style="color: #E6EDF3">]</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># only look for the most common vulnerabilities</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">disable_post</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># don't send POST requests (less aggressive)</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">always</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance == 0 %}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Lightfuzz works much better with spider enabled! Consider adding 'spider' or 'spider-heavy' preset.") }}</span>
+<span style="color: #6E7681">  </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="lightfuzz-max"><strong>lightfuzz-max</strong></h2>
+<p>Maximum fuzzing: everything in lightfuzz-heavy, plus the heavy paramminer variant (1-3 letter brute-force on GET params, case mutation on case-sensitive backends, recycle_words on all paramminer modules), WAF targets are no longer skipped, each unique parameter-value pair is fuzzed individually (no collapsing), common headers like X-Forwarded-For are fuzzed even if not observed, and potential parameters are speculated from JSON/XML response bodies. Significantly increases scan time.</p>
+<details class="note">
+<summary><code>lightfuzz-max.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/lightfuzz-max.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Maximum</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">everything</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">in</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">lightfuzz-heavy,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">plus</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">heavy</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">paramminer</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">variant</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(1-3</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">letter</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">brute-force</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">GET</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">params,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">case</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">mutation</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">case-sensitive</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">backends,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">recycle_words</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">all</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">paramminer</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">modules),</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">targets</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">no</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">longer</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">skipped,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">each</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">unique</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameter-value</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">pair</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">is</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzed</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">individually</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(no</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">collapsing),</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">common</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">headers</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">like</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">X-Forwarded-For</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzed</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">even</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">if</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">not</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">observed,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">potential</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameters</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">are</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">speculated</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">from</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">JSON/XML</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">response</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">bodies.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">Significantly</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">increases</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">scan</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">time."</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">lightfuzz-heavy</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">paramminer-heavy</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">url_querystring_collapse</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># in cases where the same parameter is observed multiple times, fuzz them individually instead of collapsing them into a single parameter</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">lightfuzz</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">force_common_headers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Fuzz common headers like X-Forwarded-For even if they're not observed on the target</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">cmdi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">crypto</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">path</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">serial</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">sqli</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssti</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">xss</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">esi</span><span style="color: #E6EDF3">,</span><span style="color: #79C0FF">ssrf</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">never</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">excavate</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">speculate_params</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># speculate potential parameters extracted from JSON/XML web responses</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">parameters</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">archive</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="lightfuzz-xss"><strong>lightfuzz-xss</strong></h2>
+<p>XSS-only: enables only the xss submodule with paramminer_getparams and reflected_parameters. POST fuzzing enabled and try_get_as_post retests every discovered GET parameter as POST, so the nowafpls body-padding bypass gets a chance on WAF-tagged targets (a padded-POST XSS is triggerable from an attacker-controlled form).</p>
+<details class="note">
+<summary><code>lightfuzz-xss.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/lightfuzz-xss.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"XSS-only:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enables</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">only</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">xss</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">submodule</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">with</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">paramminer_getparams</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">reflected_parameters.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">fuzzing</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enabled</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">try_get_as_post</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">retests</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">every</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">discovered</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">GET</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameter</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">as</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">POST,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">so</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">nowafpls</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">body-padding</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">bypass</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">gets</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">a</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">chance</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">WAF-tagged</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">targets</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(a</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">padded-POST</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">XSS</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">is</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">triggerable</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">from</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">an</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">attacker-controlled</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">form)."</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">lightfuzz</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nowafpls</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">paramminer_getparams</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">reflected_parameters</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">url_querystring_remove</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">url_querystring_collapse</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">lightfuzz</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">enabled_submodules</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">xss</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">try_get_as_post</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">try_bypasses</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance == 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("The lightfuzz-xss preset works much better with spider enabled! Consider adding 'spider' or 'spider-heavy' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei"><strong>nuclei</strong></h2>
+<p>Run nuclei scans against all discovered targets</p>
+<details class="note">
+<summary><code>nuclei.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Do not run nuclei on individual non-directory URLs</span>
+
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance != 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Running nuclei with spider enabled is generally not recommended. Consider removing 'spider' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+
+
+
+<span style="color: #8B949E; font-style: italic"># Additional Examples:</span>
+
+<span style="color: #8B949E; font-style: italic"># Slowing Down Scan</span>
+
+<span style="color: #8B949E; font-style: italic">#config:</span>
+<span style="color: #8B949E; font-style: italic">#  modules:</span>
+<span style="color: #8B949E; font-style: italic">#    nuclei:</span>
+<span style="color: #8B949E; font-style: italic">#      ratelimit: 10</span>
+<span style="color: #8B949E; font-style: italic">#      concurrency: 5</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei-budget"><strong>nuclei-budget</strong></h2>
+<p>Run nuclei scans against all discovered targets, using budget mode to look for low hanging fruit with greatly reduced number of requests</p>
+<details class="note">
+<summary><code>nuclei-budget.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei-budget.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets, using budget mode to look for low hanging fruit with greatly reduced number of requests</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">mode</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">budget</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">budget</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Do not run nuclei on individual non-directory URLs</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance != 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Running nuclei with spider enabled is generally not recommended. Consider removing 'spider' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei-heavy"><strong>nuclei-heavy</strong></h2>
+<p>Run nuclei scans against all discovered targets, allowing for spidering, against ALL URLs, and with additional discovery modules.</p>
+<details class="note">
+<summary><code>nuclei-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets, allowing for spidering, against ALL URLs, and with additional discovery modules.</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">robots</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">urlscan</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Will run nuclei on ALL discovered URLs - Be careful!</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance == 0 and config.modules.nuclei.directory_only == False %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("The 'nuclei-heavy' preset turns the 'directory_only' limitation off on the nuclei module. To make the best use of this, you may want to enable spidering with 'spider' or 'spider-heavy' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+
+
+<span style="color: #8B949E; font-style: italic"># Example for also running webbrute</span>
+
+<span style="color: #8B949E; font-style: italic">#include:</span>
+<span style="color: #8B949E; font-style: italic">#  - webbrute</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei-new"><strong>nuclei-new</strong></h2>
+<p>Run nuclei scans against all discovered targets, using only the templates added in the latest nuclei-templates release</p>
+<details class="note">
+<summary><code>nuclei-new.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei-new.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets, using only the templates added in the latest nuclei-templates release</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">new_templates</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Do not run nuclei on individual non-directory URLs</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance != 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Running nuclei with spider enabled is generally not recommended. Consider removing 'spider' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei-recommended"><strong>nuclei-recommended</strong></h2>
+<p>Run nuclei scans against all discovered targets, using ProjectDiscovery's curated "recommended" template profile</p>
+<details class="note">
+<summary><code>nuclei-recommended.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei-recommended.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets, using ProjectDiscovery's curated "recommended" template profile</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">profile</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">recommended</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Do not run nuclei on individual non-directory URLs</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance != 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Running nuclei with spider enabled is generally not recommended. Consider removing 'spider' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="nuclei-technology"><strong>nuclei-technology</strong></h2>
+<p>Run nuclei scans against all discovered targets, running templates which match discovered technologies</p>
+<details class="note">
+<summary><code>nuclei-technology.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/nuclei/nuclei-technology.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Run nuclei scans against all discovered targets, running templates which match discovered technologies</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">mode</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">technology</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">directory_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span><span style="color: #6E7681"> </span><span style="color: #8B949E; font-style: italic"># Do not run nuclei on individual non-directory URLs. This is less unsafe to disable with technology mode.</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance != 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("Running nuclei with spider enabled is generally not recommended. Consider removing 'spider' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+
+<span style="color: #8B949E; font-style: italic"># Example for also running webbrute</span>
+
+<span style="color: #8B949E; font-style: italic">#include:</span>
+<span style="color: #8B949E; font-style: italic">#  - webbrute</span>
+</code></pre></div>
+</details>
+<p>Category: nuclei</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="paramminer"><strong>paramminer</strong></h2>
+<p>Discover new web parameters via brute-force, and analyze them with additional modules</p>
+<details class="note">
+<summary><code>paramminer.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/paramminer.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Discover new web parameters via brute-force, and analyze them with additional modules</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web-paramminer</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">reflected_parameters</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">hunt</span>
+
+<span style="color: #7EE787">conditions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% if config.web.spider_distance == 0 %}</span>
+<span style="color: #6E7681">      </span><span style="color: #79C0FF; font-weight: bold">{{ warn("The paramminer preset works much better with spider enabled! Consider adding 'spider' or 'spider-heavy' preset.") }}</span>
+<span style="color: #6E7681">    </span><span style="color: #79C0FF; font-weight: bold">{% endif %}</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="paramminer-heavy"><strong>paramminer-heavy</strong></h2>
+<p>Aggressive paramminer brute-force: enables 1-3 letter combination brute-force on GET parameters and case mutation (camelCase / Title-case variants) on case-sensitive backends. Significantly increases scan time.</p>
+<details class="note">
+<summary><code>paramminer-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/paramminer-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Aggressive</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">paramminer</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">brute-force:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">enables</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">1-3</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">letter</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">combination</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">brute-force</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">GET</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">parameters</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">case</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">mutation</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">(camelCase</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">/</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">Title-case</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">variants)</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">on</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">case-sensitive</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">backends.</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">Significantly</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">increases</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">scan</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">time."</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">paramminer</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">paramminer_getparams</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">brute_short</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">mutate_case</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">recycle_words</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">paramminer_headers</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">recycle_words</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">paramminer_cookies</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">recycle_words</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="spider"><strong>spider</strong></h2>
+<p>Recursive web spider</p>
+<details class="note">
+<summary><code>spider.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/spider.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Recursive web spider</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+
+<span style="color: #7EE787">blacklist</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Prevent spider from invalidating sessions by logging out</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"RE:/.*(sign|log)[_-]?out"</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">web</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># how many links to follow in a row</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">2</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># don't follow links whose directory depth is higher than 4</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_depth</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">4</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># maximum number of links to follow per page</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_links_per_page</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">25</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="spider-heavy"><strong>spider-heavy</strong></h2>
+<p>Recursive web spider with more aggressive settings</p>
+<details class="note">
+<summary><code>spider-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/spider-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Recursive web spider with more aggressive settings</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">spider</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">web</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># how many links to follow in a row</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">4</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># don't follow links whose directory depth is higher than 6</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_depth</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">6</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># maximum number of links to follow per page</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">spider_links_per_page</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">50</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="subdomain-enum"><strong>subdomain-enum</strong></h2>
+<p>Enumerate subdomains via APIs, brute-force</p>
+<details class="note">
+<summary><code>subdomain-enum.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/subdomain-enum.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Enumerate subdomains via APIs, brute-force</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># enable every module with the subdomain-enum flag</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+
+<span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># output unique subdomains to TXT file</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomains</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">dns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">brute_threads</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1000</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># put your API keys here</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># modules:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#   github:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#     api_key: ""</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#   chaos:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#     api_key: ""</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#   securitytrails:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#     api_key: ""</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="tech-detect"><strong>tech-detect</strong></h2>
+<p>Detect technologies via Nuclei, FingerprintX, and favicon hashes</p>
+<details class="note">
+<summary><code>tech-detect.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/tech-detect.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Detect technologies via Nuclei, FingerprintX, and favicon hashes</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nuclei</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">fingerprintx</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">favicon</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nuclei</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">tags</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">tech</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="virtualhost"><strong>virtualhost</strong></h2>
+<p>Virtual host discovery: subdomain brute-force and mutations against the target host's Host header / SNI.</p>
+<details class="note">
+<summary><code>virtualhost.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/virtualhost.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Virtual</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">host</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">discovery:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">subdomain</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">brute-force</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">mutations</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">against</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">the</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">target</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">host's</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">Host</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">header</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">/</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">SNI."</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">virtualhost</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="virtualhost-heavy"><strong>virtualhost-heavy</strong></h2>
+<p>Aggressive virtual host discovery: everything in virtualhost, plus special-host probing, certificate SAN extraction, and wordcloud-driven candidate testing.</p>
+<details class="note">
+<summary><code>virtualhost-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/virtualhost-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"Aggressive</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">virtual</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">host</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">discovery:</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">everything</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">in</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">virtualhost,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">plus</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">special-host</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">probing,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">certificate</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">SAN</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">extraction,</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">and</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">wordcloud-driven</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">candidate</span><span style="color: #79C0FF"> </span><span style="color: #A5D6FF">testing."</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">virtualhost</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">virtualhost</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">special_hosts</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">certificate_sans</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">wordcloud_check</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="waf-bypass"><strong>waf-bypass</strong></h2>
+<p>WAF bypass detection with subdomain enumeration</p>
+<details class="note">
+<summary><code>waf-bypass.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/waf-bypass.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">WAF bypass detection with subdomain enumeration</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># enable subdomain enumeration to find potential bypass targets</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># explicitly enable the waf_bypass module for detection</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">waf_bypass</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># ensure http is enabled for web probing</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># waf_bypass module configuration</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">waf_bypass</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">similarity_threshold</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0.90</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">search_ip_neighbors</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">neighbor_cidr</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">28</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="wayback"><strong>wayback</strong></h2>
+<p>Discover URLs and interesting archived files via the Wayback Machine</p>
+<details class="note">
+<summary><code>wayback.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/wayback.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Discover URLs and interesting archived files via the Wayback Machine</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="wayback-heavy"><strong>wayback-heavy</strong></h2>
+<p>Full Wayback Machine integration - URL discovery, parameter extraction, archived page retrieval, and interesting file detection</p>
+<details class="note">
+<summary><code>wayback-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/wayback-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Full Wayback Machine integration - URL discovery, parameter extraction, archived page retrieval, and interesting file detection</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">subdomain-enum</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">badsecrets</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">parameters</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">archive</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="web"><strong>web</strong></h2>
+<p>Quick web scan</p>
+<details class="note">
+<summary><code>web.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Quick web scan</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iis-shortnames</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="web-heavy"><strong>web-heavy</strong></h2>
+<p>Aggressive web scan</p>
+<details class="note">
+<summary><code>web-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Aggressive web scan</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># include the web preset</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web-heavy</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="web-screenshots"><strong>web-screenshots</strong></h2>
+<p>Take screenshots of webpages</p>
+<details class="note">
+<summary><code>web-screenshots.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web-screenshots.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Take screenshots of webpages</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">web-screenshots</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">gowitness</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">resolution_x</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1440</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">resolution_y</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">900</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># folder to output web screenshots (default is inside ~/.iukbot/scans/scan_name)</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">output_path</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">""</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># whether to take screenshots of social media pages</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">social</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="webbrute"><strong>webbrute</strong></h2>
+<p>Basic web directory brute-force (surface-level directories only)</p>
+<details class="note">
+<summary><code>webbrute.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/webbrute.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Basic web directory brute-force (surface-level directories only)</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iis-shortnames</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webbrute</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webbrute</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># wordlist size = 1000</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">lines</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1000</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<h2 id="webbrute-heavy"><strong>webbrute-heavy</strong></h2>
+<p>Recursive web directory brute-force (aggressive)</p>
+<details class="note">
+<summary><code>webbrute-heavy.yml</code></summary>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.iukbot/presets/web/webbrute-heavy.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">description</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Recursive web directory brute-force (aggressive)</span>
+
+<span style="color: #7EE787">include</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">spider</span>
+
+<span style="color: #7EE787">flags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iis-shortnames</span>
+
+<span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webbrute</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wayback</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">iis_shortnames</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># we exploit the shortnames vulnerability to produce URL_HINTs which are consumed by webbrute_shortnames</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">detect_only</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webbrute</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">avoid_wafs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">max_depth</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">3</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">lines</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">5000</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">extensions</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">php</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">asp</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">aspx</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ashx</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">asmx</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jsp</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jspx</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cfm</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">zip</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">conf</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">config</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">xml</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">json</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">yml</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">yaml</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># emit URLs from wayback</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">wayback</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">urls</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+</code></pre></div>
+</details>
+<p>Category: web</p>
+<p>Modules: <a href="" title="">0</a></p>
+<!-- END IUKBOT PRESET YAML -->
+<h2 id="table-of-default-presets">Table of Default Presets</h2>
+<p>Here is a the same data, but in a table:</p>
+<!-- IUKBOT PRESETS -->
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>Category</th>
+<th>Description</th>
+<th># Modules</th>
+<th>Modules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>baddns</td>
+<td></td>
+<td>Check for subdomain takeovers and other DNS issues.</td>
+<td>1</td>
+<td>baddns</td>
+</tr>
+<tr>
+<td>baddns-heavy</td>
+<td></td>
+<td>Run all baddns modules and submodules.</td>
+<td>3</td>
+<td>baddns, baddns_direct, baddns_zone</td>
+</tr>
+<tr>
+<td>cloud-enum</td>
+<td></td>
+<td>Enumerate cloud resources such as storage buckets, etc.</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>code-enum</td>
+<td></td>
+<td>Enumerate Git repositories, Docker images, etc.</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>dotnet-audit</td>
+<td>web</td>
+<td>Comprehensive scan for all IIS/.NET specific modules and module settings</td>
+<td>8</td>
+<td>ajaxpro, aspnet_bin_exposure, badsecrets, dotnetnuke, http, telerik, webbrute, webbrute_shortnames</td>
+</tr>
+<tr>
+<td>email-enum</td>
+<td></td>
+<td>Enumerate email addresses from APIs, web crawling, etc.</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>fast</td>
+<td></td>
+<td>Scan only the provided targets as fast as possible - no extra discovery</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>iis-shortnames</td>
+<td>web</td>
+<td>Recursively enumerate IIS shortnames</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>js-audit</td>
+<td>web</td>
+<td>Hunt for leaked credentials and vulnerable libraries in client-side JavaScript</td>
+<td>7</td>
+<td>badsecrets, http, js_unpacker, retirejs, robots, trufflehog, wayback</td>
+</tr>
+<tr>
+<td>kitchen-sink</td>
+<td></td>
+<td>Everything everywhere all at once</td>
+<td>7</td>
+<td>baddns, baddns_direct, baddns_zone, http, hunt, reflected_parameters, webbrute</td>
+</tr>
+<tr>
+<td>lightfuzz</td>
+<td>web</td>
+<td>Default fuzzing: all 9 submodules (cmdi, crypto, path, serial, sqli, ssti, xss, esi, ssrf) plus companion modules (badsecrets, hunt, reflected_parameters). POST fuzzing disabled but try_post_as_get enabled, so POST params are retested as GET. On WAF-tagged hosts, only request-body parameters are fuzzed, and only if the WAF doesn't block them or nowafpls body padding gets them past it.</td>
+<td>6</td>
+<td>badsecrets, http, hunt, lightfuzz, nowafpls, reflected_parameters</td>
+</tr>
+<tr>
+<td>lightfuzz-heavy</td>
+<td>web</td>
+<td>Aggressive fuzzing: everything in lightfuzz, plus paramminer brute-force parameter discovery (headers, GET params, cookies), POST request fuzzing enabled, try_get_as_post enabled (GET params retested as POST), and robots.txt parsing. On WAF-tagged hosts, only request-body parameters are fuzzed, and only if the WAF doesn't block them or nowafpls body padding gets them past it.</td>
+<td>8</td>
+<td>badsecrets, http, hunt, lightfuzz, nowafpls, reflected_parameters, robots, wayback</td>
+</tr>
+<tr>
+<td>lightfuzz-light</td>
+<td>web</td>
+<td>Minimal fuzzing: only path traversal, SQLi, and XSS submodules. No POST requests. No companion modules. Safest option for running alongside larger scans with minimal overhead.</td>
+<td>2</td>
+<td>http, lightfuzz</td>
+</tr>
+<tr>
+<td>lightfuzz-max</td>
+<td>web</td>
+<td>Maximum fuzzing: everything in lightfuzz-heavy, plus the heavy paramminer variant (1-3 letter brute-force on GET params, case mutation on case-sensitive backends, recycle_words on all paramminer modules), WAF targets are no longer skipped, each unique parameter-value pair is fuzzed individually (no collapsing), common headers like X-Forwarded-For are fuzzed even if not observed, and potential parameters are speculated from JSON/XML response bodies. Significantly increases scan time.</td>
+<td>8</td>
+<td>badsecrets, http, hunt, lightfuzz, nowafpls, reflected_parameters, robots, wayback</td>
+</tr>
+<tr>
+<td>lightfuzz-xss</td>
+<td>web</td>
+<td>XSS-only: enables only the xss submodule with paramminer_getparams and reflected_parameters. POST fuzzing enabled and try_get_as_post retests every discovered GET parameter as POST, so the nowafpls body-padding bypass gets a chance on WAF-tagged targets (a padded-POST XSS is triggerable from an attacker-controlled form).</td>
+<td>5</td>
+<td>http, lightfuzz, nowafpls, paramminer_getparams, reflected_parameters</td>
+</tr>
+<tr>
+<td>nuclei</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets</td>
+<td>2</td>
+<td>http, nuclei</td>
+</tr>
+<tr>
+<td>nuclei-budget</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets, using budget mode to look for low hanging fruit with greatly reduced number of requests</td>
+<td>2</td>
+<td>http, nuclei</td>
+</tr>
+<tr>
+<td>nuclei-heavy</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets, allowing for spidering, against ALL URLs, and with additional discovery modules.</td>
+<td>5</td>
+<td>http, nuclei, robots, urlscan, wayback</td>
+</tr>
+<tr>
+<td>nuclei-new</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets, using only the templates added in the latest nuclei-templates release</td>
+<td>2</td>
+<td>http, nuclei</td>
+</tr>
+<tr>
+<td>nuclei-recommended</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets, using ProjectDiscovery's curated "recommended" template profile</td>
+<td>2</td>
+<td>http, nuclei</td>
+</tr>
+<tr>
+<td>nuclei-technology</td>
+<td>nuclei</td>
+<td>Run nuclei scans against all discovered targets, running templates which match discovered technologies</td>
+<td>2</td>
+<td>http, nuclei</td>
+</tr>
+<tr>
+<td>paramminer</td>
+<td>web</td>
+<td>Discover new web parameters via brute-force, and analyze them with additional modules</td>
+<td>3</td>
+<td>http, hunt, reflected_parameters</td>
+</tr>
+<tr>
+<td>paramminer-heavy</td>
+<td>web</td>
+<td>Aggressive paramminer brute-force: enables 1-3 letter combination brute-force on GET parameters and case mutation (camelCase / Title-case variants) on case-sensitive backends. Significantly increases scan time.</td>
+<td>3</td>
+<td>http, hunt, reflected_parameters</td>
+</tr>
+<tr>
+<td>spider</td>
+<td></td>
+<td>Recursive web spider</td>
+<td>1</td>
+<td>http</td>
+</tr>
+<tr>
+<td>spider-heavy</td>
+<td></td>
+<td>Recursive web spider with more aggressive settings</td>
+<td>1</td>
+<td>http</td>
+</tr>
+<tr>
+<td>subdomain-enum</td>
+<td></td>
+<td>Enumerate subdomains via APIs, brute-force</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>tech-detect</td>
+<td></td>
+<td>Detect technologies via Nuclei, FingerprintX, and favicon hashes</td>
+<td>3</td>
+<td>favicon, fingerprintx, nuclei</td>
+</tr>
+<tr>
+<td>virtualhost</td>
+<td>web</td>
+<td>Virtual host discovery: subdomain brute-force and mutations against the target host's Host header / SNI.</td>
+<td>1</td>
+<td>virtualhost</td>
+</tr>
+<tr>
+<td>virtualhost-heavy</td>
+<td>web</td>
+<td>Aggressive virtual host discovery: everything in virtualhost, plus special-host probing, certificate SAN extraction, and wordcloud-driven candidate testing.</td>
+<td>1</td>
+<td>virtualhost</td>
+</tr>
+<tr>
+<td>waf-bypass</td>
+<td></td>
+<td>WAF bypass detection with subdomain enumeration</td>
+<td>2</td>
+<td>http, waf_bypass</td>
+</tr>
+<tr>
+<td>wayback</td>
+<td></td>
+<td>Discover URLs and interesting archived files via the Wayback Machine</td>
+<td>1</td>
+<td>wayback</td>
+</tr>
+<tr>
+<td>wayback-heavy</td>
+<td></td>
+<td>Full Wayback Machine integration - URL discovery, parameter extraction, archived page retrieval, and interesting file detection</td>
+<td>2</td>
+<td>badsecrets, wayback</td>
+</tr>
+<tr>
+<td>web</td>
+<td></td>
+<td>Quick web scan</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>web-heavy</td>
+<td></td>
+<td>Aggressive web scan</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>web-screenshots</td>
+<td></td>
+<td>Take screenshots of webpages</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>webbrute</td>
+<td>web</td>
+<td>Basic web directory brute-force (surface-level directories only)</td>
+<td>1</td>
+<td>webbrute</td>
+</tr>
+<tr>
+<td>webbrute-heavy</td>
+<td>web</td>
+<td>Recursive web directory brute-force (aggressive)</td>
+<td>3</td>
+<td>http, wayback, webbrute</td>
+</tr>
+</tbody>
+</table>
+<!-- END IUKBOT PRESETS -->
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 Iqbal Uddin Khan. Modified fork of BBOT by Black Lantern Security. Licensed under AGPLv3.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/iqbalsound/iukbot" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.tabs", "navigation.sections", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../../javascripts/tablesort.js"></script>
+<script src="../../javascripts/tablesort.min.js"></script>
+<script src="../../javascripts/vega@5.js"></script>
+<script src="../../javascripts/vega-lite@5.js"></script>
+<script src="../../javascripts/vega-embed@6.js"></script>
+</body>
+</html>

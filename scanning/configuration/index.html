@@ -1,0 +1,3642 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="IUKBOT: OSINT and recon automation (free and open source, AGPLv3). Modified fork of BBOT." name="description"/>
+<meta content="Iqbal Uddin Khan" name="author"/>
+<link href="https://iqbalsound.github.io/iukbot/scanning/configuration/" rel="canonical"/>
+<link href="../advanced/" rel="prev"/>
+<link href="../scan_sanity/" rel="next"/>
+<link href="../../favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>Configuration - IUKBOT Docs</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/_mkdocstrings.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../../assets/stylesheets/extra-style.uve_7j1f.min.css" rel="stylesheet"/></head>
+<body data-md-color-accent="deep-orange" data-md-color-primary="black" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#configuration-overview">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="IUKBOT Docs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            IUKBOT Docs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Configuration
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-hidden="true" class="md-option" data-md-color-accent="deep-orange" data-md-color-media="" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+  User Manual
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../dev/">
+          
+  
+  
+  Developer Manual
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="IUKBOT Docs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+    IUKBOT Docs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    User Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    User Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_1" id="__nav_1_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how_it_works/">
+<span class="md-ellipsis">
+    
+  
+    How it Works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../comparison/">
+<span class="md-ellipsis">
+    
+  
+    Comparison to Other Tools
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Scanning
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanning
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    
+  
+    Scanning Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2_2" id="__nav_1_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_1_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Presets
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../presets/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../presets_list/">
+<span class="md-ellipsis">
+    
+  
+    List of Presets
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../events/">
+<span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../output/">
+<span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tips_and_tricks/">
+<span class="md-ellipsis">
+    
+  
+    Tips and Tricks
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../advanced/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Usage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-files">
+<span class="md-ellipsis">
+      
+        Configuration Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#yaml-config-vs-command-line">
+<span class="md-ellipsis">
+      
+        YAML Config vs Command Line
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#global-config-options">
+<span class="md-ellipsis">
+      
+        Global Config Options
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#module-config-options">
+<span class="md-ellipsis">
+      
+        Module Config Options
+      
+    </span>
+</a>
+<nav aria-label="Module Config Options" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#universal-module-options">
+<span class="md-ellipsis">
+      
+        Universal Module Options
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#module-options">
+<span class="md-ellipsis">
+      
+        Module Options
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../scan_sanity/">
+<span class="md-ellipsis">
+    
+  
+    Scan Sanity
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/list_of_modules/">
+<span class="md-ellipsis">
+    
+  
+    List of Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/internal_modules/">
+<span class="md-ellipsis">
+    
+  
+    Internal Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/nuclei/">
+<span class="md-ellipsis">
+    
+  
+    Nuclei
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/wayback/">
+<span class="md-ellipsis">
+    
+  
+    Wayback
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/custom_yara_rules/">
+<span class="md-ellipsis">
+    
+  
+    Custom YARA Rules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/lightfuzz/">
+<span class="md-ellipsis">
+    
+  
+    Lightfuzz
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/webbrute/">
+<span class="md-ellipsis">
+    
+  
+    Webbrute
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.1_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    3.0 → 3.1 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.0_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    2.x → 3.0 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../contribution/">
+<span class="md-ellipsis">
+    
+  
+    Contribution
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../release_history/">
+<span class="md-ellipsis">
+    
+  
+    Release History
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../troubleshooting/">
+<span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/">
+<span class="md-ellipsis">
+    
+  
+    Development Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/dev_environment/">
+<span class="md-ellipsis">
+    
+  
+    Setting Up a Dev Environment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core_dependencies/">
+<span class="md-ellipsis">
+    
+  
+    Core Dependencies
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/architecture/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOT Internal Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/module_howto/">
+<span class="md-ellipsis">
+    
+  
+    How to Write a IUKBOT Module
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/preset_validation/">
+<span class="md-ellipsis">
+    
+  
+    Validating &amp; Inspecting Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/tests/">
+<span class="md-ellipsis">
+    
+  
+    Unit Tests
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/discord_bot/">
+<span class="md-ellipsis">
+    
+  
+    Discord Bot Example
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Code Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/scanner/">
+<span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/presets/">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/event/">
+<span class="md-ellipsis">
+    
+  
+    Event
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/target/">
+<span class="md-ellipsis">
+    
+  
+    Target
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/basemodule/">
+<span class="md-ellipsis">
+    
+  
+    BaseModule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOTCore
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9_7" id="__nav_2_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Helpers
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_2_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Helpers
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/command/">
+<span class="md-ellipsis">
+    
+  
+    Command
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/interactsh/">
+<span class="md-ellipsis">
+    
+  
+    Interactsh
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/misc/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/web/">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/wordcloud/">
+<span class="md-ellipsis">
+    
+  
+    Word Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="configuration-overview">Configuration Overview</h1>
+<p>Normally, <a href="../presets/">Presets</a> are used to configure a scan. However, there may be cases where you want to change IUKBOT's global defaults so a certain option is always set, even if it's not specified in a preset.</p>
+<p>IUKBOT has a YAML config at <code>~/.config/iukbot/iukbot.yml</code>. This is the first config that IUKBOT loads, so it's a good place to put default settings like <code>web.http_proxy</code>, <code>web.user_agent</code>, or <code>dns.threads</code>. <strong>API keys</strong> and other sensitive values go in a companion file at <code>~/.config/iukbot/secrets.yml</code>.</p>
+<p>For a list of all possible config options, see:</p>
+<ul>
+<li><a href="#global-config-options">Global Options</a></li>
+<li><a href="#module-config-options">Module Options</a></li>
+</ul>
+<p>For examples of common config changes, see <a href="../tips_and_tricks/">Tips and Tricks</a>.</p>
+<h2 id="configuration-files">Configuration Files</h2>
+<p>IUKBOT loads its config from the following files, in this order (last one loaded == highest priority):</p>
+<ul>
+<li><code>~/.config/iukbot/iukbot.yml</code>      &lt;-- Global IUKBOT config</li>
+<li><code>~/.config/iukbot/secrets.yml</code>   &lt;-- API keys and other sensitive values</li>
+<li>presets (<code>-p</code>)                 &lt;-- Presets are good for scan-specific settings</li>
+<li>command line (<code>-c</code>)            &lt;-- CLI overrides everything</li>
+</ul>
+<p>Both <code>iukbot.yml</code> and <code>secrets.yml</code> are automatically created for you when you first run IUKBOT.</p>
+<h2 id="yaml-config-vs-command-line">YAML Config vs Command Line</h2>
+<p>You can specify config options either via the command line or the config. For example, if you want to proxy your IUKBOT scan through a local proxy like <a href="https://portswigger.net/burp">Burp Suite</a>, you could either do:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># send IUKBOT traffic through an HTTP proxy</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span><span style="color: #79C0FF">http_proxy</span><span style="color: #FF7B72; font-weight: bold">=</span>http://127.0.0.1:8080
+</code></pre></div>
+<p>Or, in <code>~/.config/iukbot/iukbot.yml</code>:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.config/iukbot/iukbot.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">http_proxy</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http://127.0.0.1:8080</span>
+</code></pre></div>
+<p>These two are equivalent.</p>
+<p>Config options specified via the command-line take precedence over all others. You can give IUKBOT a custom config file with <code>-c myconf.yml</code>, or individual arguments like this: <code>-c modules.shodan_dns.api_key=deadbeef</code>. To display the full and current IUKBOT config, including any command-line arguments, use <code>iukbot -c</code>.</p>
+<p>Note that placing the following in <code>secrets.yml</code>:
+<div class="highlight" style="background: #0d1117"><span class="filename">~/.config/iukbot/secrets.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">shodan_dns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">api_key</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">deadbeef</span>
+</code></pre></div>
+Is the same as:
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.shodan_dns.api_key<span style="color: #FF7B72; font-weight: bold">=</span>deadbeef
+</code></pre></div></p>
+<h2 id="global-config-options">Global Config Options</h2>
+<p>Below is a full list of the config options supported, along with their defaults.</p>
+<!-- IUKBOT DEFAULT CONFIG -->
+<div class="highlight" style="background: #0d1117"><span class="filename">defaults.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">### BASIC OPTIONS ###</span>
+
+<span style="color: #8B949E; font-style: italic"># NOTE: If used in a preset, these options must be nested underneath "config:" like so:</span>
+<span style="color: #8B949E; font-style: italic"># config:</span>
+<span style="color: #8B949E; font-style: italic">#   home: ~/.iukbot</span>
+<span style="color: #8B949E; font-style: italic">#   keep_scans: 20</span>
+<span style="color: #8B949E; font-style: italic">#   scope:</span>
+<span style="color: #8B949E; font-style: italic">#     strict: true</span>
+<span style="color: #8B949E; font-style: italic">#   dns:</span>
+<span style="color: #8B949E; font-style: italic">#     minimal: true</span>
+
+<span style="color: #8B949E; font-style: italic"># IUKBOT working directory</span>
+<span style="color: #7EE787">home</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">~/.iukbot</span>
+<span style="color: #8B949E; font-style: italic"># How many scan results to keep before cleaning up the older ones</span>
+<span style="color: #7EE787">keep_scans</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">20</span>
+<span style="color: #8B949E; font-style: italic"># Interval for displaying status messages</span>
+<span style="color: #7EE787">status_frequency</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">15</span>
+<span style="color: #8B949E; font-style: italic"># When system memory exceeds this percentage, ingress is throttled with a per-event sleep</span>
+<span style="color: #8B949E; font-style: italic"># that scales linearly from 0s at the threshold up to 5s at threshold+5 (capped at 95%).</span>
+<span style="color: #8B949E; font-style: italic"># Last-ditch effort to give the pipeline a chance to drain before OOM.</span>
+<span style="color: #7EE787">max_mem_percent</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">90</span>
+<span style="color: #8B949E; font-style: italic"># Redact secrets (API keys, tokens, etc.) in the saved preset.yml</span>
+<span style="color: #7EE787">redact_secrets</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #8B949E; font-style: italic"># Include the raw data of files (i.e. PDFs, web screenshots) as base64 in the event</span>
+<span style="color: #7EE787">file_blobs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #8B949E; font-style: italic"># Include the raw data of directories (i.e. git repos) as tar.gz base64 in the event</span>
+<span style="color: #7EE787">folder_blobs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+
+<span style="color: #8B949E; font-style: italic">### SCOPE ###</span>
+
+<span style="color: #7EE787">scope</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># strict scope means only exact DNS names are considered in-scope</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># their subdomains are not included unless explicitly added to the target</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">strict</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Filter by scope distance which events are displayed in the output</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># 0 == show only in-scope events (affiliates are always shown)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># 1 == show all events up to distance-1 (1 hop from target)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">report_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How far out from the main scope to search</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Do not change this setting unless you know what you're doing</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">search_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0</span>
+
+<span style="color: #8B949E; font-style: italic">### DNS ###</span>
+
+<span style="color: #7EE787">dns</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Completely disable DNS resolution (careful if you have IP targets/blacklists, consider using minimal=true instead)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">disable</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Speed up scan by not creating any new DNS events, and only resolving A and AAAA records</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">minimal</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Nameservers to use instead of the system ones (empty = use system resolvers)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">nameservers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[]</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many queries to keep in flight per resolver (adaptive pacing backs off if a resolver starts dropping queries)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">threads</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">50</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Ceiling on queries in flight across all resolvers, however many are configured</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">max_concurrency</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">256</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many DNS records to cache</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">cache_size</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">100000</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many brute-force DNS queries to keep in flight at once</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_threads</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1000</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many brute-force queries to keep in flight per resolver (the politeness bound)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_inflight_per_resolver</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">2</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Hard ceiling on brute-force DNS queries per second (0 = unlimited; backoff is automatic regardless)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_rate_limit</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Attempts per brute-force name before giving up (each retry lands on a different resolver)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Only timeouts retry, not NXDOMAIN, so this costs traffic proportional to the failure rate</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_retries</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">20</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Per-query timeout in seconds when brute-forcing, deliberately much shorter than dns.timeout</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Retrying elsewhere is cheaper than waiting; going below this starts shrinking the resolver pool</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_timeout</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0.5</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Reuse one socket per resolver instead of binding one per query, which keeps NAT/conntrack</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># state bounded by the resolver count rather than growing with query volume</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_persistent_socket</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># nameservers to use for DNS brute-forcing</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># default: the resolver list bundled with IUKBOT (~2.4K public servers).</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Set a file path or URL to use a larger / fresher list of your own.</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_nameservers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">null</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many of those to draw at random, once per scan (0 = all of them)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># The dead ones in the draw are dropped at startup, and every brute-force run in the scan shares the rest</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">brute_max_resolvers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">600</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How far away from the main target to explore via DNS resolution (independent of scope.search_distance)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># This is safe to change</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">search_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Limit how many DNS records can be followed in a row (stop malicious/runaway DNS records)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">runaway_limit</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">5</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># DNS query timeout</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">timeout</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">5</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many times to retry DNS queries</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">retries</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Completely disable IUKBOT's DNS wildcard detection</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">wildcard_disable</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">False</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Disable IUKBOT's DNS wildcard detection for select domains</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">wildcard_ignore</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[]</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many sanity checks to make when verifying wildcard DNS</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Increase this value if IUKBOT's wildcard detection isn't working</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">wildcard_tests</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Skip DNS requests for a certain domain and rdtype after encountering this many timeouts or SERVFAILs</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># This helps prevent faulty DNS servers from hanging up the scan</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">abort_threshold</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Treat hostnames discovered via PTR records as affiliates instead of in-scope</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># This prevents rDNS results (e.g. 1-2-3-4.ptr.example.com) from triggering</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># subdomain enumeration against unrelated domains when scanning IP ranges</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">filter_ptrs</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Enable/disable debug messages for DNS queries</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">debug</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># For performance reasons, always skip these DNS queries</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Microsoft's DNS infrastructure is misconfigured so that certain queries to mail.protection.outlook.com always time out</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">omit_queries</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">SRV:mail.protection.outlook.com</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">CNAME:mail.protection.outlook.com</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">TXT:mail.protection.outlook.com</span>
+
+<span style="color: #8B949E; font-style: italic">### WEB ###</span>
+
+<span style="color: #7EE787">web</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># HTTP proxy</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_proxy</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Hosts/CIDRs to exclude from HTTP proxy (NO_PROXY equivalent)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Examples: ["localhost", "*.internal.corp", "10.0.0.0/8", "elastic.mycompany.com"]</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_proxy_exclude</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[]</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Web user-agent</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">user_agent</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36 Edg/119.0.2151.97</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Suffix to append to user-agent (e.g. for tracking or identification)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">user_agent_suffix</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Set the maximum number of HTTP links that can be followed in a row (0 == no spidering allowed)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">spider_distance</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Set the maximum directory depth for the web spider</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">spider_depth</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Set the maximum number of links that can be followed per page</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">spider_links_per_page</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">25</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># HTTP timeout for target-directed traffic (probes, crawls, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_timeout</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># HTTP timeout for non-target traffic (APIs, wordlist downloads, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_timeout_infrastructure</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Custom HTTP headers (e.g. cookies, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># in the format { "Header-Key": "header_value" }</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># These are attached to all in-scope HTTP requests</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Note that some modules (e.g. github) may end up sending these to out-of-scope resources</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_headers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">{}</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How many times to retry API requests</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Note that this is a separate mechanism on top of HTTP retries</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># which will retry API requests that don't return a successful status code</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">api_retries</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">2</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># HTTP retries - try again if the raw connection fails</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_retries</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Default sleep interval when rate limited by 429 (and retry-after isn't provided)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">429_sleep_interval</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">30</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Maximum sleep interval when rate limited by 429 (and an excessive retry-after is provided)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">429_max_sleep_interval</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">60</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Enable/disable debug messages for web requests/responses</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">debug</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Maximum number of HTTP redirects to follow</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_max_redirects</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">5</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Whether to verify SSL certificates for target-directed traffic (probes, crawls, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">ssl_verify_target</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Whether to verify SSL certificates for non-target traffic (APIs, wordlist downloads, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">ssl_verify_infrastructure</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># nowafpls WAF-bypass body padding sizes, tried largest first.</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># The probe steps down a rung only when the origin explicitly rejects the size with a 413;</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># 1 MiB is exactly nginx's default client_max_body_size, hence the 128 KiB fallback.</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">nowafpls_padding_sizes</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #79C0FF">1048576</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #79C0FF">131072</span><span style="color: #E6EDF3">]</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Payload the nowafpls probe uses to detect whether the WAF is interfering at all</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">nowafpls_payload</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"&lt;script&gt;alert(1)&lt;/script&gt;"</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Maximum HTTP requests per second (0 = unlimited)</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Applies globally across all blasthttp consumers (http probing, web brute, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">http_rate_limit</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">0</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># HTTP_RESPONSE body disk-spill — keeps body bytes off the Python heap.</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Bodies are written to ${scan_home}/temp/bodies/{uuid}.body.zst and served</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># from a bounded LRU cache; only cache misses touch disk.</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">body_spill</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># Master switch</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">enabled</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># In-memory LRU cache budget for hot bodies, in MB</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">cache_mb</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">512</span>
+<span style="color: #6E7681">    </span><span style="color: #8B949E; font-style: italic"># zstd level-1 compression on the way to disk</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">compress</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+
+<span style="color: #8B949E; font-style: italic">### ENGINE ###</span>
+
+<span style="color: #7EE787">engine</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">debug</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+
+<span style="color: #8B949E; font-style: italic"># Tool dependencies</span>
+<span style="color: #7EE787">deps</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># How to handle installation of module dependencies</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Choices are:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#  - abort_on_failure (default) - if a module dependency fails to install, abort the scan</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#  - retry_failed - try again to install failed dependencies</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#  - ignore_failed - run the scan regardless of what happens with dependency installation</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic">#  - disable - completely disable IUKBOT's dependency system (you are responsible for installing tools, pip packages, etc.)</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">behavior</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">abort_on_failure</span>
+
+<span style="color: #8B949E; font-style: italic">### ADVANCED OPTIONS ###</span>
+
+<span style="color: #8B949E; font-style: italic"># maximum runtime in seconds for each module's handle_event() is 60 minutes</span>
+<span style="color: #8B949E; font-style: italic"># when the timeout is reached, the offending handle_event() will be cancelled and the module will move on to the next event</span>
+<span style="color: #7EE787">module_handle_event_timeout</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">3600</span>
+<span style="color: #8B949E; font-style: italic"># handle_batch() default timeout is 2 hours</span>
+<span style="color: #7EE787">module_handle_batch_timeout</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">7200</span>
+
+<span style="color: #8B949E; font-style: italic"># Infer certain events from others, e.g. IPs from IP ranges, DNS_NAMEs from URLs, etc.</span>
+<span style="color: #7EE787">speculate</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># Passively search event data for URLs, hostnames, emails, etc.</span>
+<span style="color: #7EE787">excavate</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># Summarize activity at the end of a scan</span>
+<span style="color: #7EE787">aggregate</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># DNS resolution, wildcard detection, etc.</span>
+<span style="color: #7EE787">dnsresolve</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># Cloud provider tagging</span>
+<span style="color: #7EE787">cloudcheck</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># Python API event bridge</span>
+<span style="color: #7EE787">python</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+
+<span style="color: #8B949E; font-style: italic"># Strip querystring from URLs by default</span>
+<span style="color: #7EE787">url_querystring_remove</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># When query string is retained, by default collapse parameter values down to a single value per parameter</span>
+<span style="color: #7EE787">url_querystring_collapse</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">True</span>
+<span style="color: #8B949E; font-style: italic"># Reject URLs whose path repeats the same path parameter this many times (e.g. a session id appended on every redirect)</span>
+<span style="color: #7EE787">url_max_path_param_repeats</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">10</span>
+
+<span style="color: #8B949E; font-style: italic"># Drop open ports and URLs on CDN/WAF hosts unless the port is allowed or was explicitly targeted</span>
+<span style="color: #8B949E; font-style: italic"># CDN edges answer on many ports (e.g. Cloudflare's 2052-2096, 8080, 8443) that rarely lead anywhere useful</span>
+<span style="color: #7EE787">cdn_port_filter</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">enabled</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">true</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># hosts with any of these tags are considered CDN/WAF hosts</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">tags</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cdn</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">waf</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># ports that are still allowed on CDN/WAF hosts</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">allowed_ports</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">80</span>
+<span style="color: #6E7681">    </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">443</span>
+
+<span style="color: #8B949E; font-style: italic"># Completely ignore URLs with these extensions</span>
+<span style="color: #7EE787">url_extension_blacklist</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># images</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">png</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jpg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bmp</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ico</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jpeg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">gif</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">svg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webp</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># web/fonts</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">css</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">woff</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">woff2</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ttf</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">eot</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">sass</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">scss</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># audio</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mp3</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">m4a</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wav</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">flac</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># video</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mp4</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mkv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">avi</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wmv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mov</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">flv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webm</span>
+
+<span style="color: #8B949E; font-style: italic"># URLs with these extensions are not distributed to modules unless the module opts in via `accept_url_special = True`</span>
+<span style="color: #8B949E; font-style: italic"># They are also excluded from output. If you want to see them in output, remove them from this list.</span>
+<span style="color: #7EE787">url_extension_special</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">js</span>
+
+<span style="color: #8B949E; font-style: italic"># These url extensions are almost always static, so we exclude them from modules that fuzz things</span>
+<span style="color: #7EE787">url_extension_static</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">pdf</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">doc</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">docx</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">xls</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">xlsx</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ppt</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">pptx</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">txt</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">csv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">xml</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">yaml</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ini</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">log</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">conf</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cfg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">env</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">md</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">rtf</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">tiff</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bmp</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jpg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">jpeg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">png</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">gif</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">svg</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ico</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mp3</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">wav</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">flac</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mp4</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mov</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">avi</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mkv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webm</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">zip</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">tar</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">gz</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bz2</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">7z</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">rar</span>
+
+<span style="color: #7EE787">parameter_blacklist</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__VIEWSTATE</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__EVENTARGUMENT</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__EVENTVALIDATION</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__EVENTTARGET</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__EVENTARGUMENT</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__VIEWSTATEGENERATOR</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__SCROLLPOSITIONY</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__SCROLLPOSITIONX</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ASP.NET_SessionId</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">.AspNetCore.Session</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">PHPSESSID</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">sessionid</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">csrftoken</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">XSRF-TOKEN</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__cf_bm</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_cfuvid</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">cf_clearance</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_abck</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bm_sz</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bm_sv</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ak_bmsc</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">f5_cspm</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># CSRF / Anti-Forgery tokens</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">authenticity_token</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">csrfmiddlewaretoken</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__RequestVerificationToken</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">antiforgerytoken</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__csrf_magic</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_wpnonce</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># ASP.NET session/identity cookies</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">.ASPXANONYMOUS</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">.ASPXAUTH</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># PKCE (Proof Key for Code Exchange)</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">code_verifier</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">code_challenge</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># Analytics</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_ga</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_gid</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_gat</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_gcl_au</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_fbp</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_fbc</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__utma</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__utmb</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__utmc</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">__utmz</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_hjid</span>
+
+<span style="color: #7EE787">parameter_blacklist_prefixes</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">TS01</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">BIGipServer</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">f5avr</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">incap_</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">visid_incap_</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nlbi_</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">AWSALB</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">utm_</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ApplicationGatewayAffinity</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">JSESSIONID</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ARRAffinity</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_hjSession</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">_gat_</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">intercom-</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">OAMRequestContext_</span>
+
+<span style="color: #8B949E; font-style: italic"># Don't output these types of events (they are still distributed to modules)</span>
+<span style="color: #7EE787">omit_event_types</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">HTTP_RESPONSE</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">RAW_TEXT</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">URL_UNVERIFIED</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">DNS_NAME_UNRESOLVED</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">FILESYSTEM</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">WEB_PARAMETER</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">RAW_DNS_RECORD</span>
+<span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># - IP_ADDRESS</span>
+
+<span style="color: #8B949E; font-style: italic"># Custom interactsh server settings</span>
+<span style="color: #7EE787">interactsh_server</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">null</span>
+<span style="color: #7EE787">interactsh_token</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">null</span>
+<span style="color: #7EE787">interactsh_disable</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">false</span>
+</code></pre></div>
+<!-- END IUKBOT DEFAULT CONFIG -->
+<h2 id="module-config-options">Module Config Options</h2>
+<p>Many modules accept their own configuration options. These options have the ability to change their behavior. For example, the <code>portscan</code> module accepts options for <code>ports</code>, <code>rate</code>, etc. Below is a list of all possible module config options.</p>
+<h3 id="universal-module-options">Universal Module Options</h3>
+<p>In addition to the stated options for each module, the following universal options are also accepted:</p>
+<!-- IUKBOT UNIVERSAL MODULE OPTIONS -->
+<p><strong>batch_size</strong>: The number of events to process in a single batch (only applies to batch modules)
+<strong>module_threads</strong>: How many event handlers to run in parallel
+<strong>module_timeout</strong>: Max time in seconds to spend handling each event or batch of events</p>
+<!-- END IUKBOT UNIVERSAL MODULE OPTIONS -->
+<h3 id="module-options">Module Options</h3>
+<!-- IUKBOT MODULE OPTIONS -->
+<table>
+<thead>
+<tr>
+<th>Config Option</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>modules.baddns.custom_nameservers</td>
+<td>list[str]</td>
+<td>Force BadDNS to use a list of custom nameservers</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.baddns.enabled_submodules</td>
+<td>list[str]</td>
+<td>A list of submodules to enable. Empty list (default) enables CNAME, MX, TXT and DELEGATION Only</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.baddns.min_confidence</td>
+<td>ConfidenceLiteral</td>
+<td>Minimum confidence to emit</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>modules.baddns.min_severity</td>
+<td>SeverityLiteral</td>
+<td>Minimum severity to emit</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>modules.baddns_direct.custom_nameservers</td>
+<td>list</td>
+<td>Force BadDNS to use a list of custom nameservers</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.baddns_direct.min_confidence</td>
+<td>ConfidenceLiteral</td>
+<td>Minimum confidence to emit (UNKNOWN, LOW, MEDIUM, HIGH, CONFIRMED)</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>modules.baddns_direct.min_severity</td>
+<td>SeverityLiteral</td>
+<td>Minimum severity to emit (INFO, LOW, MEDIUM, HIGH, CRITICAL)</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>modules.baddns_zone.custom_nameservers</td>
+<td>list</td>
+<td>Force BadDNS to use a list of custom nameservers</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.baddns_zone.min_confidence</td>
+<td>ConfidenceLiteral</td>
+<td>Minimum confidence to emit (UNKNOWN, LOW, MEDIUM, HIGH, CONFIRMED)</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>modules.baddns_zone.min_severity</td>
+<td>SeverityLiteral</td>
+<td>Minimum severity to emit (INFO, LOW, MEDIUM, HIGH, CRITICAL)</td>
+<td>INFO</td>
+</tr>
+<tr>
+<td>modules.badsecrets.custom_secrets</td>
+<td>Optional[str]</td>
+<td>Include custom secrets loaded from a local file</td>
+<td>None</td>
+</tr>
+<tr>
+<td>modules.bucket_amazon.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_digitalocean.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_firebase.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_google.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_hetzner.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_microsoft.permutations</td>
+<td>bool</td>
+<td>Whether to try permutations</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.dnsbrute.max_depth</td>
+<td>int</td>
+<td>How many subdomains deep to brute force, i.e. 5.4.3.2.1.evilcorp.com</td>
+<td>5</td>
+</tr>
+<tr>
+<td>modules.dnsbrute.recursive_mutations</td>
+<td>bool</td>
+<td>If True, brute-force hosts discovered by dnsbrute_mutations. The default (False) skips them because the static wordlist heavily overlaps with the mutation algorithm's own output.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.dnsbrute.wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Subdomain wordlist URL or file path. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/DNS/subdomains-top1million-5000.txt</td>
+</tr>
+<tr>
+<td>modules.dnsbrute_mutations.max_mutations</td>
+<td>int</td>
+<td>Maximum number of target-specific mutations to try per subdomain</td>
+<td>100</td>
+</tr>
+<tr>
+<td>modules.dnscommonsrv.max_depth</td>
+<td>int</td>
+<td>The maximum subdomain depth to brute-force SRV records</td>
+<td>2</td>
+</tr>
+<tr>
+<td>modules.dnscommonsrv.recursive_mutations</td>
+<td>bool</td>
+<td>If True, brute-force SRV records on hosts discovered by dnsbrute_mutations. Default False skips them.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.favicon.signatures_url</td>
+<td>str</td>
+<td>URL of the nuclei favicon-detect template to load favicon signatures from</td>
+<td>https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/http/technologies/favicon-detect.yaml</td>
+</tr>
+<tr>
+<td>modules.filedownload.extensions</td>
+<td>list[str]</td>
+<td>File extensions to download</td>
+<td>['bak', 'bash', 'bashrc', 'cfg', 'conf', 'crt', 'csv', 'db', 'dll', 'doc', 'docx', 'exe', 'ica', 'indd', 'ini', 'jar', 'json', 'key', 'log', 'markdown', 'md', 'msi', 'odg', 'odp', 'ods', 'odt', 'pdf', 'pem', 'pps', 'ppsx', 'ppt', 'pptx', 'ps1', 'pub', 'raw', 'rdp', 'rsa', 'sh', 'sql', 'sqlite', 'swp', 'sxw', 'tar.gz', 'tgz', 'tar', 'txt', 'vbs', 'war', 'wpd', 'xls', 'xlsx', 'xml', 'yaml', 'yml', 'zip', 'lzma', 'rar', '7z', 'xz', 'bz2']</td>
+</tr>
+<tr>
+<td>modules.filedownload.max_filesize</td>
+<td>str</td>
+<td>Cancel download if filesize is greater than this size</td>
+<td>10MB</td>
+</tr>
+<tr>
+<td>modules.filedownload.output_folder</td>
+<td>str</td>
+<td>Folder to download files to. If not specified, downloaded files will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.fingerprintx.skip_common_web</td>
+<td>bool</td>
+<td>Skip common web ports such as 80, 443, 8080, 8443, etc.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.fingerprintx.version</td>
+<td>VersionStr</td>
+<td>fingerprintx version</td>
+<td>1.1.4</td>
+</tr>
+<tr>
+<td>modules.generic_ssrf.skip_dns_interaction</td>
+<td>bool</td>
+<td>Do not report DNS interactions (only HTTP interaction)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.gitlab_com.api_key</td>
+<td>str | list[str]</td>
+<td>GitLab access token (for gitlab.com/org only)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.gitlab_onprem.api_key</td>
+<td>str | list[str]</td>
+<td>GitLab access token (for self-hosted instances only)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.gowitness.chrome_path</td>
+<td>str</td>
+<td>Path to chrome executable</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.gowitness.idle_timeout</td>
+<td>int</td>
+<td>Skip the current gowitness batch if it stalls for longer than this many seconds</td>
+<td>1800</td>
+</tr>
+<tr>
+<td>modules.gowitness.output_path</td>
+<td>str</td>
+<td>Where to save screenshots</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.gowitness.resolution_x</td>
+<td>int</td>
+<td>Screenshot resolution x</td>
+<td>1440</td>
+</tr>
+<tr>
+<td>modules.gowitness.resolution_y</td>
+<td>int</td>
+<td>Screenshot resolution y</td>
+<td>900</td>
+</tr>
+<tr>
+<td>modules.gowitness.social</td>
+<td>bool</td>
+<td>Whether to screenshot social media webpages</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.gowitness.threads</td>
+<td>int</td>
+<td>How many gowitness threads to spawn (default is number of CPUs x 2)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modules.gowitness.timeout</td>
+<td>int</td>
+<td>Preflight check timeout</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.gowitness.version</td>
+<td>VersionStr</td>
+<td>Gowitness version</td>
+<td>3.1.1</td>
+</tr>
+<tr>
+<td>modules.graphql_introspection.graphql_endpoint_urls</td>
+<td>list[str]</td>
+<td>List of GraphQL endpoint to suffix to the target URL</td>
+<td>['/', '/graphql', '/v1/graphql']</td>
+</tr>
+<tr>
+<td>modules.graphql_introspection.output_folder</td>
+<td>str</td>
+<td>Folder to save the GraphQL schemas to</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.http.in_scope_only</td>
+<td>bool</td>
+<td>Only visit web resources that are in scope.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.http.max_response_size</td>
+<td>int</td>
+<td>Max response size in bytes</td>
+<td>5242880</td>
+</tr>
+<tr>
+<td>modules.http.store_responses</td>
+<td>bool</td>
+<td>Save raw HTTP responses to scan folder</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.http.threads</td>
+<td>int</td>
+<td>Number of concurrent requests</td>
+<td>50</td>
+</tr>
+<tr>
+<td>modules.iis_shortnames.detect_only</td>
+<td>bool</td>
+<td>Only detect the vulnerability and do not run the shortname scanner</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.iis_shortnames.max_node_count</td>
+<td>int</td>
+<td>Limit how many nodes to attempt to resolve on any given recursion branch</td>
+<td>50</td>
+</tr>
+<tr>
+<td>modules.iis_shortnames.speculate_magic_urls</td>
+<td>bool</td>
+<td>Attempt to discover iis 'magic' special folders</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.legba.concurrency</td>
+<td>int</td>
+<td>Number of concurrent workers, gets overridden for SSH</td>
+<td>3</td>
+</tr>
+<tr>
+<td>modules.legba.ftp_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for FTP combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/ftp-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.mssql_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for MSSQL combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/mssql-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.mysql_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for MySQL combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/mysql-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.postgresql_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for PostgreSQL combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/postgres-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.rate_limit</td>
+<td>int</td>
+<td>Limit the number of requests per second, gets overridden for SSH</td>
+<td>3</td>
+</tr>
+<tr>
+<td>modules.legba.ssh_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for SSH combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/ssh-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.telnet_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for TELNET combined username:password, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/telnet-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.legba.version</td>
+<td>VersionStr</td>
+<td>legba version</td>
+<td>1.1.1</td>
+</tr>
+<tr>
+<td>modules.legba.vnc_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist for VNC passwords, newline separated. Accepts a URL or local file path, or a list of URLs/paths to merge multiple wordlists (duplicates removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Passwords/Default-Credentials/vnc-betterdefaultpasslist.txt</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.avoid_wafs</td>
+<td>Literal['always', 'never', 'try_bypasses']</td>
+<td>How to handle WAF-tagged targets. 'always' skips them entirely; 'never' fuzzes them regardless, still padding request bodies where padding gets through; 'try_bypasses' (default) asks nowafpls whether body padding gets through, and fuzzes with padding when it does.</td>
+<td>try_bypasses</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.disable_post</td>
+<td>bool</td>
+<td>Disable processing of POST parameters, avoiding form submissions.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.emit_baseline_responses</td>
+<td>bool</td>
+<td>Emit canonical baseline responses as HTTP_RESPONSE events so excavate can mine them for new params/URLs.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.enabled_submodules</td>
+<td>list[str]</td>
+<td>A list of submodules to enable. Empty list enabled all modules.</td>
+<td>['sqli', 'cmdi', 'xss', 'path', 'ssti', 'crypto', 'serial', 'esi', 'ssrf']</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.force_common_headers</td>
+<td>bool</td>
+<td>Force emit commonly exploitable parameters that may be difficult to detect</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.max_baseline_generations</td>
+<td>int</td>
+<td>Stop emitting baseline responses once a parameter is this many lightfuzz generations deep, bounding excavate feedback loops.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.try_get_as_post</td>
+<td>bool</td>
+<td>For each GETPARAM, also fuzz it as a POSTPARAM (in addition to normal GET fuzzing).</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.lightfuzz.try_post_as_get</td>
+<td>bool</td>
+<td>For each POSTPARAM, also fuzz it as a GETPARAM (in addition to normal POST fuzzing).</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.medusa.snmp_versions</td>
+<td>list[str]</td>
+<td>List of SNMP versions to attempt against the SNMP server (default ['1', '2C'])</td>
+<td>['1', '2C']</td>
+</tr>
+<tr>
+<td>modules.medusa.snmp_wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Wordlist url for SNMP community strings, newline separated (default https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Discovery/SNMP/snmp.txt). Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/refs/heads/master/Discovery/SNMP/common-snmp-community-strings.txt</td>
+</tr>
+<tr>
+<td>modules.medusa.threads</td>
+<td>int</td>
+<td>Number of communities to be tested concurrently (default 5)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>modules.medusa.timeout_s</td>
+<td>int</td>
+<td>Wait time for the SNMP response(s) once at the end of all attempts (default 5)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>modules.medusa.wait_microseconds</td>
+<td>int</td>
+<td>Wait time after every SNMP request in microseconds (default 200)</td>
+<td>200</td>
+</tr>
+<tr>
+<td>modules.ntlm.try_all</td>
+<td>bool</td>
+<td>Try every NTLM endpoint</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.nuclei.batch_size</td>
+<td>int</td>
+<td>Number of targets to send to Nuclei per batch (default 200)</td>
+<td>200</td>
+</tr>
+<tr>
+<td>modules.nuclei.budget</td>
+<td>int</td>
+<td>Used in budget mode to set the number of allowed requests per host</td>
+<td>1</td>
+</tr>
+<tr>
+<td>modules.nuclei.concurrency</td>
+<td>int</td>
+<td>maximum number of templates to be executed in parallel (default 25)</td>
+<td>25</td>
+</tr>
+<tr>
+<td>modules.nuclei.directory_only</td>
+<td>bool</td>
+<td>Filter out 'file' URL event (default True)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.nuclei.etags</td>
+<td>str</td>
+<td>tags to exclude from the scan</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.etypes</td>
+<td>str</td>
+<td>protocol types to exclude from the scan, comma-separated (dns, file, http, headless, tcp, workflow, ssl, websocket, whois, code, javascript)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.exclude_ids</td>
+<td>str</td>
+<td>Exclude templates with the given IDs</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.exclude_severity</td>
+<td>str</td>
+<td>Filter out templates with the given severities</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.include_tags</td>
+<td>str</td>
+<td>tags to run even though nuclei excludes them by default (e.g. dos, fuzz, bruteforce)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.mode</td>
+<td>Literal['manual', 'technology', 'severe', 'budget']</td>
+<td>manual | technology | severe | budget. Technology: Only activate based on technology events that match nuclei tags (nuclei -as mode). Manual (DEFAULT): Fully manual settings. Severe: Only critical and high severity templates without intrusive. Budget: Limit Nuclei to a specified number of HTTP requests</td>
+<td>manual</td>
+</tr>
+<tr>
+<td>modules.nuclei.module_timeout</td>
+<td>int</td>
+<td>Max time in seconds to spend handling each batch of events</td>
+<td>21600</td>
+</tr>
+<tr>
+<td>modules.nuclei.new_templates</td>
+<td>bool</td>
+<td>Only run templates added in the latest templates release</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.nuclei.new_templates_versions</td>
+<td>str</td>
+<td>Only run templates added in the given templates releases, e.g. 'v10.4.8,v10.4.9'</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.profile</td>
+<td>str</td>
+<td>nuclei template profile to run (built-in profile id, or path to a profile file)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.protocol_types</td>
+<td>str</td>
+<td>Only run templates of the given protocol types (http, dns, ssl, tcp, javascript, etc.)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.ratelimit</td>
+<td>int</td>
+<td>maximum number of requests to send per second (default 150)</td>
+<td>150</td>
+</tr>
+<tr>
+<td>modules.nuclei.retries</td>
+<td>int</td>
+<td>number of times to retry a failed request (default 0)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modules.nuclei.severity</td>
+<td>str</td>
+<td>Filter based on severity field available in the template.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.silent</td>
+<td>bool</td>
+<td>Don't display nuclei's banner or status messages</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.nuclei.tags</td>
+<td>str</td>
+<td>execute a subset of templates that contain the provided tags</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.template_condition</td>
+<td>str</td>
+<td><code>expression to filter templates by, e.g. "epss_score&gt;=0.1 &amp;&amp; max_request&lt;=3"</code></td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.template_ids</td>
+<td>str</td>
+<td>Only run templates with the given IDs (wildcards allowed)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.templates</td>
+<td>str</td>
+<td>template or template directory paths to include in the scan</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.nuclei.version</td>
+<td>VersionStr</td>
+<td>nuclei version</td>
+<td>3.11.1</td>
+</tr>
+<tr>
+<td>modules.oauth.try_all</td>
+<td>bool</td>
+<td>Check for OAUTH/IODC on every subdomain and URL.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_cookies.recycle_words</td>
+<td>bool</td>
+<td>Attempt to use words found during the scan on all other endpoints</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_cookies.skip_boring_words</td>
+<td>bool</td>
+<td>Remove commonly uninteresting words from the wordlist</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.paramminer_cookies.wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Define the wordlist to be used to derive cookies. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.paramminer_getparams.brute_short</td>
+<td>bool</td>
+<td>Generate every 1-, 2-, and 3-letter [a-z] combination and add to the wordlist. Costs ~18,278 extra requests per host; opt-in for thorough scans.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_getparams.mutate_case</td>
+<td>bool</td>
+<td>Also test case-mutated variants of each entry (camelCase for snake_case/kebab-case, Title case for single words). Skipped on URLs with case-insensitive backend extensions like .aspx/.cfm.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_getparams.recycle_words</td>
+<td>bool</td>
+<td>Attempt to use words found during the scan on all other endpoints</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_getparams.skip_boring_words</td>
+<td>bool</td>
+<td>Remove commonly uninteresting words from the wordlist</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.paramminer_getparams.wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Define the wordlist to be used to derive headers. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.paramminer_headers.recycle_words</td>
+<td>bool</td>
+<td>Attempt to use words found during the scan on all other endpoints</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.paramminer_headers.skip_boring_words</td>
+<td>bool</td>
+<td>Remove commonly uninteresting words from the wordlist</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.paramminer_headers.wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Define the wordlist to be used to derive headers. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.adapter</td>
+<td>str</td>
+<td>Manually specify a network interface, such as "eth0" or "tun0". If not specified, the first network interface found with a default gateway will be used.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.adapter_ip</td>
+<td>str</td>
+<td>Send packets using this IP address. Not needed unless masscan's autodetection fails</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.adapter_mac</td>
+<td>str</td>
+<td>Send packets using this as the source MAC address. Not needed unless masscan's autodetection fails</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.module_timeout</td>
+<td>int</td>
+<td>Max time in seconds to spend handling each batch of events</td>
+<td>259200</td>
+</tr>
+<tr>
+<td>modules.portscan.ping_first</td>
+<td>bool</td>
+<td>Only portscan hosts that reply to pings</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.portscan.ping_only</td>
+<td>bool</td>
+<td>Ping sweep only, no portscan</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.portscan.ports</td>
+<td>str</td>
+<td>Ports to scan</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.rate</td>
+<td>int</td>
+<td>Rate in packets per second</td>
+<td>300</td>
+</tr>
+<tr>
+<td>modules.portscan.router_mac</td>
+<td>str</td>
+<td>Send packets to this MAC address as the destination. Not needed unless masscan's autodetection fails</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.skip_tags</td>
+<td>str</td>
+<td>Comma-separated event tags that will be excluded from scanning (e.g. 'cdn,waf'). speculate will emit assumed-open ports for these instead.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.portscan.top_ports</td>
+<td>int</td>
+<td>Top ports to scan (default 100) (to override, specify 'ports')</td>
+<td>100</td>
+</tr>
+<tr>
+<td>modules.portscan.wait</td>
+<td>int</td>
+<td>Seconds to wait for replies after scan is complete</td>
+<td>5</td>
+</tr>
+<tr>
+<td>modules.retirejs.node_version</td>
+<td>VersionStr</td>
+<td>Node.js version to install locally</td>
+<td>18.19.1</td>
+</tr>
+<tr>
+<td>modules.retirejs.severity</td>
+<td>Literal['none', 'low', 'medium', 'high', 'critical']</td>
+<td>Minimum severity level to report (none, low, medium, high, critical)</td>
+<td>medium</td>
+</tr>
+<tr>
+<td>modules.retirejs.version</td>
+<td>VersionStr</td>
+<td>retire.js version</td>
+<td>5.3.0</td>
+</tr>
+<tr>
+<td>modules.robots.include_allow</td>
+<td>bool</td>
+<td>Include 'Allow' Entries</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.robots.include_disallow</td>
+<td>bool</td>
+<td>Include 'Disallow' Entries</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.robots.include_sitemap</td>
+<td>bool</td>
+<td>Include 'sitemap' entries</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.securitytxt.emails</td>
+<td>bool</td>
+<td>emit EMAIL_ADDRESS events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.securitytxt.urls</td>
+<td>bool</td>
+<td>emit URL_UNVERIFIED events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.telerik.custom_secrets</td>
+<td>Optional[str]</td>
+<td>Path to a file with additional Telerik hash/encryption keys to spray, one per line.</td>
+<td>None</td>
+</tr>
+<tr>
+<td>modules.telerik.include_machinekeys</td>
+<td>bool</td>
+<td>Also spray ASP.NET machineKey values (thousands of keys, much slower).</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.telerik.include_subdirs</td>
+<td>bool</td>
+<td>Probe every discovered subdirectory instead of only the site root.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.telerik.probe_dialoghandler_oracle</td>
+<td>bool</td>
+<td>After DialogHandler detection, probe for CVE-2017-9248 oracle-vulnerable state.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.telerik.rau_confirm_version</td>
+<td>bool</td>
+<td>WARNING: writes a benign 1-byte file to the target's C:\windows\temp\ on success. Iterates candidate Telerik versions with default keys; the version that uploads is the installed one, which also confirms RCE.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.telerik.try_known_keys</td>
+<td>bool</td>
+<td>After DialogHandler detection, spray known Telerik hash/encryption keys (via badsecrets).</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.url_manipulation.allow_redirects</td>
+<td>bool</td>
+<td>Allowing redirects will sometimes create false positives. Disallowing will sometimes create false negatives. Allowed by default.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.virtualhost.brute_lines</td>
+<td>int</td>
+<td>Take only the first N lines from the wordlist when finding directories</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>modules.virtualhost.brute_wordlist</td>
+<td>str</td>
+<td>Wordlist containing subdomains</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/DNS/subdomains-top1million-5000.txt</td>
+</tr>
+<tr>
+<td>modules.virtualhost.certificate_sans</td>
+<td>bool</td>
+<td>Enable extraction and testing of Subject Alternative Names from certificates</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.virtualhost.force_basehost</td>
+<td>str</td>
+<td>Use a custom base host (e.g. evilcorp.com) instead of the default behavior of using the current URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.virtualhost.max_concurrent_requests</td>
+<td>int</td>
+<td>Maximum number of concurrent virtual host requests</td>
+<td>80</td>
+</tr>
+<tr>
+<td>modules.virtualhost.mutation_check</td>
+<td>bool</td>
+<td>Enable trying mutations of the target host</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.virtualhost.report_interesting_default_content</td>
+<td>bool</td>
+<td>Report interesting default content</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.virtualhost.require_inaccessible</td>
+<td>bool</td>
+<td>Only test virtual hosts that are not directly accessible (for discovering hidden content)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.virtualhost.special_hosts</td>
+<td>bool</td>
+<td>Enable testing of special virtual host list (localhost, etc.)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.virtualhost.subdomain_brute</td>
+<td>bool</td>
+<td>Enable subdomain brute-force on target host</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.virtualhost.wordcloud_check</td>
+<td>bool</td>
+<td>Enable check using scan-wide wordcloud data on target host</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.waf_bypass.max_concurrent_checks</td>
+<td>int</td>
+<td>Maximum number of concurrent bypass-attempt HTTP checks in finish()</td>
+<td>100</td>
+</tr>
+<tr>
+<td>modules.waf_bypass.neighbor_cidr</td>
+<td>int</td>
+<td>CIDR mask (24-31) used for neighbor enumeration when search_ip_neighbors is true</td>
+<td>28</td>
+</tr>
+<tr>
+<td>modules.waf_bypass.scan_targets_only</td>
+<td>bool</td>
+<td>Only attempt bypasses against WAF-protected hosts that were explicitly specified as scan targets</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.waf_bypass.search_ip_neighbors</td>
+<td>bool</td>
+<td>Also check IP neighbors of the target domain</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.waf_bypass.similarity_threshold</td>
+<td>float</td>
+<td>Similarity threshold for content matching</td>
+<td>0.9</td>
+</tr>
+<tr>
+<td>modules.wafw00f.generic_detect</td>
+<td>bool</td>
+<td>When no specific WAF detections are made, try to perform a generic detect</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.webbrute.avoid_wafs</td>
+<td>bool</td>
+<td>Avoid running against confirmed WAFs, which are likely to block brute-force requests</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.webbrute.concurrency</td>
+<td>int</td>
+<td>Number of concurrent requests per URL being fuzzed</td>
+<td>50</td>
+</tr>
+<tr>
+<td>modules.webbrute.extensions</td>
+<td>Union[str, list[str]]</td>
+<td>Optionally include a list of extensions to extend the keyword with (comma separated or YAML list)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webbrute.ignore_case</td>
+<td>bool</td>
+<td>Only put lowercase words into the wordlist</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.webbrute.lines</td>
+<td>int</td>
+<td>take only the first N lines from the wordlist when finding directories</td>
+<td>5000</td>
+</tr>
+<tr>
+<td>modules.webbrute.max_depth</td>
+<td>int</td>
+<td>the maximum directory depth to attempt to solve</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modules.webbrute.rate</td>
+<td>int</td>
+<td>Maximum requests per second (0 = unlimited)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modules.webbrute.wordlist</td>
+<td>Union[str, list[str]]</td>
+<td>Specify wordlist to use when finding directories. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td>https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-small-directories.txt</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.directory_model</td>
+<td>str</td>
+<td>Path or URL of the trained directory-prediction model (.bin). Required; IUKBOT does not bundle models.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.endpoint_model</td>
+<td>str</td>
+<td>Path or URL of the trained endpoint-prediction model (.bin). Required; IUKBOT does not bundle models.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.extensions</td>
+<td>str</td>
+<td>Optionally include a list of extensions to extend the keyword with (comma separated)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.find_common_prefixes</td>
+<td>bool</td>
+<td>Attempt to automatically detect common prefixes and make additional runs against them</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.find_delimiters</td>
+<td>bool</td>
+<td>Attempt to detect common delimiters and make additional runs against them</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.find_subwords</td>
+<td>bool</td>
+<td>Attempt to detect subwords and make additional runs against them</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.max_depth</td>
+<td>int</td>
+<td>the maximum directory depth to attempt to solve</td>
+<td>1</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.max_predictions</td>
+<td>int</td>
+<td>The maximum number of predictions to generate per shortname prefix</td>
+<td>250</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.rate</td>
+<td>int</td>
+<td>Rate of requests per second (default: 0)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>modules.webbrute_shortnames.wordlist_extensions</td>
+<td>Union[str, list[str]]</td>
+<td>Specify wordlist to use when making extension lists. Accepts a list of URLs/paths to merge multiple wordlists (duplicates are removed).</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.anubisdb.limit</td>
+<td>int</td>
+<td>Limit the number of subdomains returned per query (increasing this may slow the scan due to garbage results from this API)</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>modules.apkpure.output_folder</td>
+<td>str</td>
+<td>Folder to download APKs to. If not specified, downloaded APKs will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.bevigil.api_key</td>
+<td>str | list[str]</td>
+<td>BeVigil OSINT API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.bevigil.urls</td>
+<td>bool</td>
+<td>Emit URLs in addition to DNS_NAMEs</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.bucket_file_enum.file_limit</td>
+<td>int</td>
+<td>Limit the number of files downloaded per bucket</td>
+<td>50</td>
+</tr>
+<tr>
+<td>modules.bufferoverrun.api_key</td>
+<td>str | list[str]</td>
+<td>BufferOverrun API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.bufferoverrun.commercial</td>
+<td>bool</td>
+<td>Use commercial API</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.builtwith.api_key</td>
+<td>str | list[str]</td>
+<td>Builtwith API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.builtwith.redirects</td>
+<td>bool</td>
+<td>Also look up inbound and outbound redirects</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.c99.api_key</td>
+<td>str | list[str]</td>
+<td>c99.nl API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.censys_dns.api_key</td>
+<td>str | list[str]</td>
+<td>Censys.io API Key in the format of 'key:secret'</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.censys_dns.max_pages</td>
+<td>int</td>
+<td>Maximum number of pages to fetch (100 results per page)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>modules.censys_ip.api_key</td>
+<td>str | list[str]</td>
+<td>Censys.io API Key in the format of 'key:secret'</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.censys_ip.dns_names_limit</td>
+<td>int</td>
+<td>Maximum number of DNS names to extract from dns.names (default 100)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>modules.censys_ip.in_scope_only</td>
+<td>bool</td>
+<td>Only query in-scope IPs. If False, will query up to distance 1.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.certspotter.api_key</td>
+<td>str</td>
+<td>SSLMate API key (enables pagination and higher rate limits)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.chaos.api_key</td>
+<td>str | list[str]</td>
+<td>Chaos API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.credshed.credshed_url</td>
+<td>str</td>
+<td>URL of credshed server</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.credshed.password</td>
+<td>str</td>
+<td>Credshed password</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.credshed.username</td>
+<td>str</td>
+<td>Credshed username</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.dehashed.api_key</td>
+<td>str | list[str]</td>
+<td>DeHashed API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.dnsbimi.emit_raw_dns_records</td>
+<td>bool</td>
+<td>Emit RAW_DNS_RECORD events</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.dnsbimi.emit_urls</td>
+<td>bool</td>
+<td>Emit URL_UNVERIFIED events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnsbimi.selectors</td>
+<td>str</td>
+<td>CSV list of BIMI selectors to check</td>
+<td>default,email,mail,bimi</td>
+</tr>
+<tr>
+<td>modules.dnscaa.dns_names</td>
+<td>bool</td>
+<td>emit DNS_NAME events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnscaa.emails</td>
+<td>bool</td>
+<td>emit EMAIL_ADDRESS events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnscaa.in_scope_only</td>
+<td>bool</td>
+<td>Only check in-scope domains</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnscaa.urls</td>
+<td>bool</td>
+<td>emit URL_UNVERIFIED events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnsdumpster.api_key</td>
+<td>str | list[str]</td>
+<td>DNSDumpster API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.dnsdumpster.max_pages</td>
+<td>int</td>
+<td>Maximum result pages to request per domain</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.dnstlsrpt.emit_emails</td>
+<td>bool</td>
+<td>Emit EMAIL_ADDRESS events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.dnstlsrpt.emit_raw_dns_records</td>
+<td>bool</td>
+<td>Emit RAW_DNS_RECORD events</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.dnstlsrpt.emit_urls</td>
+<td>bool</td>
+<td>Emit URL_UNVERIFIED events</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.docker_pull.all_tags</td>
+<td>bool</td>
+<td>Download all tags from each registry (Default False)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.docker_pull.output_folder</td>
+<td>str</td>
+<td>Folder to download docker repositories to. If not specified, downloaded docker images will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.fullhunt.api_key</td>
+<td>str | list[str]</td>
+<td>FullHunt API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.git_clone.api_key</td>
+<td>str | list[str]</td>
+<td>Github token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.git_clone.output_folder</td>
+<td>str</td>
+<td>Folder to clone repositories to. If not specified, cloned repositories will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.gitdumper.fuzz_tags</td>
+<td>bool</td>
+<td>Fuzz for common git tag names (v0.0.1, 0.0.2, etc.) up to the max_semanic_version</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.gitdumper.max_semanic_version</td>
+<td>int</td>
+<td><code>Maximum version number to fuzz for (default &lt; v10.10.10)</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.gitdumper.output_folder</td>
+<td>str</td>
+<td>Folder to download repositories to. If not specified, downloaded repositories will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.github_codesearch.api_key</td>
+<td>str | list[str]</td>
+<td>Github token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.github_codesearch.limit</td>
+<td>int</td>
+<td>Limit code search to this many results</td>
+<td>100</td>
+</tr>
+<tr>
+<td>modules.github_org.api_key</td>
+<td>str | list[str]</td>
+<td>Github token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.github_org.include_member_repos</td>
+<td>bool</td>
+<td>Also enumerate organization members' repositories</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.github_org.include_members</td>
+<td>bool</td>
+<td>Enumerate organization members</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.github_usersearch.api_key</td>
+<td>str | list[str]</td>
+<td>Github token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.github_workflows.api_key</td>
+<td>str | list[str]</td>
+<td>Github token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.github_workflows.num_logs</td>
+<td>int</td>
+<td>For each workflow fetch the last N successful runs logs (max 100)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>modules.github_workflows.output_folder</td>
+<td>str</td>
+<td>Folder to download workflow logs and artifacts to</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.hunterio.api_key</td>
+<td>str | list[str]</td>
+<td>Hunter.IO API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.ip2location.api_key</td>
+<td>str | list[str]</td>
+<td>IP2location.io API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.ip2location.lang</td>
+<td>str</td>
+<td>Translation information(ISO639-1). The translation is only applicable for continent, country, region and city name.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.ipneighbor.num_bits</td>
+<td>int</td>
+<td>Netmask size (in CIDR notation) to check. Default is 4 bits (16 hosts)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>modules.ipstack.api_key</td>
+<td>str | list[str]</td>
+<td>IPStack GeoIP API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.jadx.threads</td>
+<td>int</td>
+<td>Maximum jadx threads for extracting apk's, default: 4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>modules.kreuzberg.extensions</td>
+<td>list[str]</td>
+<td>File extensions to parse</td>
+<td>['bak', 'bash', 'bashrc', 'conf', 'cfg', 'crt', 'csv', 'db', 'sqlite', 'doc', 'docx', 'ica', 'indd', 'ini', 'json', 'key', 'pub', 'log', 'markdown', 'md', 'odg', 'odp', 'ods', 'odt', 'pdf', 'pem', 'pps', 'ppsx', 'ppt', 'pptx', 'ps1', 'rdp', 'rsa', 'sh', 'sql', 'swp', 'sxw', 'txt', 'vbs', 'wpd', 'xls', 'xlsx', 'xml', 'yml', 'yaml']</td>
+</tr>
+<tr>
+<td>modules.leakix.api_key</td>
+<td>str | list[str]</td>
+<td>LeakIX API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.otilabs.api_key</td>
+<td>str | list[str]</td>
+<td>RapidAPI key subscribed to the OTI Labs Domain Intelligence API</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.otx.api_key</td>
+<td>str | list[str]</td>
+<td>OTX API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.pgp.search_urls</td>
+<td>list[str]</td>
+<td>PGP key servers to search</td>
+<td><code>['https://keyserver.ubuntu.com/pks/lookup?fingerprint=on&amp;op=vindex&amp;search=&lt;query&gt;', 'http://the.earth.li:11371/pks/lookup?fingerprint=on&amp;op=vindex&amp;search=&lt;query&gt;', 'https://pgpkeys.eu/pks/lookup?search=&lt;query&gt;&amp;op=index', 'https://pgp.mit.edu/pks/lookup?search=&lt;query&gt;&amp;op=index']</code></td>
+</tr>
+<tr>
+<td>modules.postman.api_key</td>
+<td>str | list[str]</td>
+<td>Postman API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.postman_download.api_key</td>
+<td>str | list[str]</td>
+<td>Postman API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.postman_download.output_folder</td>
+<td>str</td>
+<td>Folder to download postman workspaces to. If not specified, downloaded workspaces will be deleted when the scan completes, to minimize disk usage.</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.securitytrails.api_key</td>
+<td>str | list[str]</td>
+<td>SecurityTrails API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.shodan_dns.api_key</td>
+<td>str | list[str]</td>
+<td>Shodan API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.shodan_enterprise.api_key</td>
+<td>str | list[str]</td>
+<td>Shodan API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.shodan_enterprise.in_scope_only</td>
+<td>bool</td>
+<td>Only query in-scope IPs. If False, will query up to distance 1.</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.subdomainradar.api_key</td>
+<td>str | list[str]</td>
+<td>SubDomainRadar.io API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.subdomainradar.group</td>
+<td>Literal['fast', 'medium', 'deep']</td>
+<td>The enumeration group to use. Choose from fast, medium, deep</td>
+<td>fast</td>
+</tr>
+<tr>
+<td>modules.subdomainradar.timeout</td>
+<td>int</td>
+<td>Timeout in seconds</td>
+<td>120</td>
+</tr>
+<tr>
+<td>modules.trajan.ado_token</td>
+<td>str</td>
+<td>Azure DevOps Personal Access Token (PAT)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.github_token</td>
+<td>str</td>
+<td>GitHub API token for rate-limiting and private repo access</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.gitlab_token</td>
+<td>str</td>
+<td>GitLab API token for private repo access</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.jenkins_password</td>
+<td>str</td>
+<td>Jenkins password for basic auth</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.jenkins_token</td>
+<td>str</td>
+<td>Jenkins API token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.jenkins_username</td>
+<td>str</td>
+<td>Jenkins username for basic auth</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.jfrog_token</td>
+<td>str</td>
+<td>JFrog API token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trajan.version</td>
+<td>VersionStr</td>
+<td>Trajan version to download and use</td>
+<td>1.0.0</td>
+</tr>
+<tr>
+<td>modules.trickest.api_key</td>
+<td>str | list[str]</td>
+<td>Trickest API key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trufflehog.concurrency</td>
+<td>int</td>
+<td>Number of concurrent workers</td>
+<td>8</td>
+</tr>
+<tr>
+<td>modules.trufflehog.config</td>
+<td>str</td>
+<td>File path or URL to YAML trufflehog config</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.trufflehog.deleted_forks</td>
+<td>bool</td>
+<td>Scan for deleted github forks. WARNING: This is SLOW. For a smaller repository, this process can take 20 minutes. For a larger repository, it could take hours.</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.trufflehog.only_verified</td>
+<td>bool</td>
+<td>Only report credentials that have been verified</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.trufflehog.version</td>
+<td>VersionStr</td>
+<td>trufflehog version</td>
+<td>3.99.8</td>
+</tr>
+<tr>
+<td>modules.urlscan.urls</td>
+<td>bool</td>
+<td>Emit URLs in addition to DNS_NAMEs</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.virustotal.api_key</td>
+<td>str | list[str]</td>
+<td>VirusTotal API Key</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.wayback.archive</td>
+<td>bool</td>
+<td>fetch archived versions of dead URLs from the Wayback Machine and emit HTTP_RESPONSE events (requires urls=true)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.wayback.garbage_threshold</td>
+<td>int</td>
+<td>Dedupe similar urls if they are in a group of this size or higher (lower values == less garbage data)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.wayback.max_records</td>
+<td>int</td>
+<td>Maximum number of URLs to fetch from the CDX API</td>
+<td>100000</td>
+</tr>
+<tr>
+<td>modules.wayback.parameters</td>
+<td>bool</td>
+<td>emit WEB_PARAMETER events for query parameters discovered in archived URLs (requires urls=true)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.wayback.urls</td>
+<td>bool</td>
+<td>emit URLs in addition to DNS_NAMEs</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.asset_inventory.output_file</td>
+<td>str</td>
+<td>Set a custom output file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.asset_inventory.recheck</td>
+<td>bool</td>
+<td>When use_previous=True, don't retain past details like open ports or findings. Instead, allow them to be rediscovered by the new scan</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.asset_inventory.summary_netmask</td>
+<td>int</td>
+<td>Subnet mask to use when summarizing IP addresses at end of scan</td>
+<td>16</td>
+</tr>
+<tr>
+<td>modules.asset_inventory.use_previous</td>
+<td>bool</td>
+<td><code>Emit previous asset inventory as new events (use in conjunction with -n &lt;old_scan_name&gt;)</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.csv.output_file</td>
+<td>str</td>
+<td>Output to CSV file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.discord.event_types</td>
+<td>list[str]</td>
+<td>Types of events to send</td>
+<td>['FINDING']</td>
+</tr>
+<tr>
+<td>modules.discord.min_severity</td>
+<td>str</td>
+<td>Only allow FINDING events of this severity or higher</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>modules.discord.webhook_url</td>
+<td>str</td>
+<td>Discord webhook URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.elastic.password</td>
+<td>str</td>
+<td>Elastic password</td>
+<td>iukbotislife</td>
+</tr>
+<tr>
+<td>modules.elastic.ssl_verify</td>
+<td>bool | None</td>
+<td>Verify SSL certificates (Elastic usually serves a self-signed cert; set to null to use the global web.ssl_verify_infrastructure setting)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.elastic.timeout</td>
+<td>int</td>
+<td>HTTP timeout</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.elastic.url</td>
+<td>str</td>
+<td><code>Elastic URL (e.g. https://localhost:9200/&lt;your_index&gt;/_doc)</code></td>
+<td>https://localhost:9200/iukbot_events/_doc</td>
+</tr>
+<tr>
+<td>modules.elastic.username</td>
+<td>str</td>
+<td>Elastic username</td>
+<td>elastic</td>
+</tr>
+<tr>
+<td>modules.emails.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.json.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.kafka.bootstrap_servers</td>
+<td>str</td>
+<td>A comma-separated list of Kafka server addresses</td>
+<td>localhost:9092</td>
+</tr>
+<tr>
+<td>modules.kafka.topic</td>
+<td>str</td>
+<td>The Kafka topic to publish events to</td>
+<td>iukbot_events</td>
+</tr>
+<tr>
+<td>modules.mongo.collection_prefix</td>
+<td>str</td>
+<td>Prefix the name of each collection with this string</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.mongo.database</td>
+<td>str</td>
+<td>The name of the database to use</td>
+<td>iukbot</td>
+</tr>
+<tr>
+<td>modules.mongo.password</td>
+<td>str</td>
+<td>The password to use to connect to the database</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.mongo.uri</td>
+<td>str</td>
+<td>The URI of the MongoDB server</td>
+<td>mongodb://localhost:27017</td>
+</tr>
+<tr>
+<td>modules.mongo.username</td>
+<td>str</td>
+<td>The username to use to connect to the database</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.mysql.database</td>
+<td>str</td>
+<td>The database name to connect to</td>
+<td>iukbot</td>
+</tr>
+<tr>
+<td>modules.mysql.host</td>
+<td>str</td>
+<td>The server running MySQL</td>
+<td>localhost</td>
+</tr>
+<tr>
+<td>modules.mysql.password</td>
+<td>str</td>
+<td>The password to connect to MySQL</td>
+<td>iukbotislife</td>
+</tr>
+<tr>
+<td>modules.mysql.port</td>
+<td>int</td>
+<td>The port to connect to MySQL</td>
+<td>3306</td>
+</tr>
+<tr>
+<td>modules.mysql.retries</td>
+<td>int</td>
+<td>Number of times to retry connecting to the database (1 second between retries)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.mysql.username</td>
+<td>str</td>
+<td>The username to connect to MySQL</td>
+<td>root</td>
+</tr>
+<tr>
+<td>modules.nats.servers</td>
+<td>list</td>
+<td>A list of NATS server addresses</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.nats.subject</td>
+<td>str</td>
+<td>The NATS subject to publish events to</td>
+<td>iukbot_events</td>
+</tr>
+<tr>
+<td>modules.neo4j.password</td>
+<td>str</td>
+<td>Neo4j password</td>
+<td>iukbotislife</td>
+</tr>
+<tr>
+<td>modules.neo4j.uri</td>
+<td>str</td>
+<td>Neo4j server + port</td>
+<td>bolt://localhost:7687</td>
+</tr>
+<tr>
+<td>modules.neo4j.username</td>
+<td>str</td>
+<td>Neo4j username</td>
+<td>neo4j</td>
+</tr>
+<tr>
+<td>modules.postgres.database</td>
+<td>str</td>
+<td>The database name to connect to</td>
+<td>iukbot</td>
+</tr>
+<tr>
+<td>modules.postgres.host</td>
+<td>str</td>
+<td>The server running Postgres</td>
+<td>localhost</td>
+</tr>
+<tr>
+<td>modules.postgres.password</td>
+<td>str</td>
+<td>The password to connect to Postgres</td>
+<td>iukbotislife</td>
+</tr>
+<tr>
+<td>modules.postgres.port</td>
+<td>int</td>
+<td>The port to connect to Postgres</td>
+<td>5432</td>
+</tr>
+<tr>
+<td>modules.postgres.retries</td>
+<td>int</td>
+<td>Number of times to retry connecting to the database (1 second between retries)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.postgres.username</td>
+<td>str</td>
+<td>The username to connect to Postgres</td>
+<td>postgres</td>
+</tr>
+<tr>
+<td>modules.rabbitmq.queue</td>
+<td>str</td>
+<td>The RabbitMQ queue to publish events to</td>
+<td>iukbot_events</td>
+</tr>
+<tr>
+<td>modules.rabbitmq.url</td>
+<td>str</td>
+<td>The RabbitMQ connection URL</td>
+<td>amqp://guest:guest@localhost/</td>
+</tr>
+<tr>
+<td>modules.slack.event_types</td>
+<td>list[str]</td>
+<td>Types of events to send</td>
+<td>['FINDING']</td>
+</tr>
+<tr>
+<td>modules.slack.min_severity</td>
+<td>str</td>
+<td>Only allow FINDING events of this severity or higher</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>modules.slack.webhook_url</td>
+<td>str</td>
+<td>Slack webhook URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.splunk.hectoken</td>
+<td>str</td>
+<td>HEC Token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.splunk.index</td>
+<td>str</td>
+<td>Index to send data to</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.splunk.source</td>
+<td>str</td>
+<td>Source path to be added to the metadata</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.splunk.timeout</td>
+<td>int</td>
+<td>HTTP timeout</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.splunk.url</td>
+<td>str</td>
+<td>Web URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.sqlite.database</td>
+<td>str</td>
+<td>The path to the sqlite database file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.sqlite.retries</td>
+<td>int</td>
+<td>Number of times to retry connecting to the database (1 second between retries)</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.stdout.accept_dupes</td>
+<td>bool</td>
+<td>Whether to show duplicate events, default True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.stdout.event_fields</td>
+<td>list</td>
+<td>Which event fields to display</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.stdout.event_types</td>
+<td>list</td>
+<td>Which events to display, default all event types</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.stdout.format</td>
+<td>Literal['text', 'json']</td>
+<td>Which text format to display, choices: text,json</td>
+<td>text</td>
+</tr>
+<tr>
+<td>modules.stdout.in_scope_only</td>
+<td>bool</td>
+<td>Whether to only show in-scope events</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.subdomains.include_unresolved</td>
+<td>bool</td>
+<td>Include unresolved subdomains in output</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.subdomains.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.teams.event_types</td>
+<td>list[str]</td>
+<td>Types of events to send</td>
+<td>['FINDING']</td>
+</tr>
+<tr>
+<td>modules.teams.min_severity</td>
+<td>str</td>
+<td>Only allow FINDING events of this severity or higher</td>
+<td>LOW</td>
+</tr>
+<tr>
+<td>modules.teams.webhook_url</td>
+<td>str</td>
+<td>Teams webhook URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.txt.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.web_parameters.include_count</td>
+<td>bool</td>
+<td>Include the count of each parameter in the output</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.web_parameters.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.web_report.css_theme_file</td>
+<td>str</td>
+<td>CSS theme URL for HTML output</td>
+<td>https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.1.0/github-markdown.min.css</td>
+</tr>
+<tr>
+<td>modules.web_report.output_file</td>
+<td>str</td>
+<td>Output to file</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webhook.bearer</td>
+<td>str</td>
+<td>Authorization Bearer token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webhook.headers</td>
+<td>dict</td>
+<td>Additional headers to send with the request</td>
+<td>{}</td>
+</tr>
+<tr>
+<td>modules.webhook.method</td>
+<td>str</td>
+<td>HTTP method</td>
+<td>POST</td>
+</tr>
+<tr>
+<td>modules.webhook.password</td>
+<td>str</td>
+<td>Password (basic auth)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webhook.ssl_verify</td>
+<td>bool | None</td>
+<td>Verify SSL certificates (defaults to the global web.ssl_verify_infrastructure setting)</td>
+<td>None</td>
+</tr>
+<tr>
+<td>modules.webhook.timeout</td>
+<td>int</td>
+<td>HTTP timeout</td>
+<td>10</td>
+</tr>
+<tr>
+<td>modules.webhook.url</td>
+<td>str</td>
+<td>Web URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.webhook.username</td>
+<td>str</td>
+<td>Username (basic auth)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.websocket.ignore_ssl</td>
+<td>bool</td>
+<td>Ignores all Websocket SSL related errors (like Self-Signed Certificates, etc.)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.websocket.preserve_graph</td>
+<td>bool</td>
+<td>Preserve full chains of events in the graph (prevents orphans)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.websocket.token</td>
+<td>str</td>
+<td>Authorization Bearer token</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.websocket.url</td>
+<td>str</td>
+<td>Web URL</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.zeromq.zmq_address</td>
+<td>str</td>
+<td>The ZeroMQ socket address to publish events to (e.g. tcp://localhost:5555)</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.excavate.custom_yara_rules</td>
+<td>str</td>
+<td>Include custom Yara rules</td>
+<td></td>
+</tr>
+<tr>
+<td>modules.excavate.long_redirect_threshold</td>
+<td>int</td>
+<td>Minimum number of bytes following the end of the HTML document for a 3xx response to be reported as a long redirection response. Set to 0 to disable the check.</td>
+<td>2048</td>
+</tr>
+<tr>
+<td>modules.excavate.max_form_bytes</td>
+<td>int</td>
+<td><code>Maximum byte slice of the response body searched for a single &lt;form&gt; body. YARA only locates form openings; the bounded slice is what the Python re-based extractor scans for fields. Caps worst-case extraction work per form match.</code></td>
+<td>262144</td>
+</tr>
+<tr>
+<td>modules.excavate.speculate_params</td>
+<td>bool</td>
+<td>Enable speculative parameter extraction from JSON and XML content</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.excavate.yara_max_match_data</td>
+<td>int</td>
+<td>Sets the maximum amount of text that can extracted from a YARA regex</td>
+<td>2000</td>
+</tr>
+<tr>
+<td>modules.speculate.essential_only</td>
+<td>bool</td>
+<td>Only enable essential speculate features (no extra discovery)</td>
+<td>False</td>
+</tr>
+<tr>
+<td>modules.speculate.ip_range_max_hosts</td>
+<td>int</td>
+<td>Max number of hosts an IP_RANGE can contain to allow conversion into IP_ADDRESS events</td>
+<td>65536</td>
+</tr>
+<tr>
+<td>modules.speculate.ports</td>
+<td>str</td>
+<td>The set of ports to speculate on</td>
+<td>80,443</td>
+</tr>
+</tbody>
+</table>
+<!-- END IUKBOT MODULE OPTIONS -->
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 Iqbal Uddin Khan. Modified fork of BBOT by Black Lantern Security. Licensed under AGPLv3.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/iqbalsound/iukbot" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.tabs", "navigation.sections", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../../javascripts/tablesort.js"></script>
+<script src="../../javascripts/tablesort.min.js"></script>
+<script src="../../javascripts/vega@5.js"></script>
+<script src="../../javascripts/vega-lite@5.js"></script>
+<script src="../../javascripts/vega-embed@6.js"></script>
+</body>
+</html>

@@ -1,0 +1,1736 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="IUKBOT: OSINT and recon automation (free and open source, AGPLv3). Modified fork of BBOT." name="description"/>
+<meta content="Iqbal Uddin Khan" name="author"/>
+<link href="https://iqbalsound.github.io/iukbot/scanning/output/" rel="canonical"/>
+<link href="../events/" rel="prev"/>
+<link href="../tips_and_tricks/" rel="next"/>
+<link href="../../favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>Output - IUKBOT Docs</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/_mkdocstrings.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../../assets/stylesheets/extra-style.uve_7j1f.min.css" rel="stylesheet"/></head>
+<body data-md-color-accent="deep-orange" data-md-color-primary="black" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#output">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="IUKBOT Docs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            IUKBOT Docs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Output
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-hidden="true" class="md-option" data-md-color-accent="deep-orange" data-md-color-media="" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+  User Manual
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../dev/">
+          
+  
+  
+  Developer Manual
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="IUKBOT Docs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+    IUKBOT Docs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    User Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    User Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_1" id="__nav_1_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how_it_works/">
+<span class="md-ellipsis">
+    
+  
+    How it Works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../comparison/">
+<span class="md-ellipsis">
+    
+  
+    Comparison to Other Tools
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Scanning
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanning
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../">
+<span class="md-ellipsis">
+    
+  
+    Scanning Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2_2" id="__nav_1_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_1_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Presets
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../presets/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../presets_list/">
+<span class="md-ellipsis">
+    
+  
+    List of Presets
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../events/">
+<span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#output-modules">
+<span class="md-ellipsis">
+      
+        Output Modules
+      
+    </span>
+</a>
+<nav aria-label="Output Modules" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#stdout">
+<span class="md-ellipsis">
+      
+        STDOUT
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#txt">
+<span class="md-ellipsis">
+      
+        TXT
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#csv">
+<span class="md-ellipsis">
+      
+        CSV
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#json">
+<span class="md-ellipsis">
+      
+        JSON
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#discord-slack-teams">
+<span class="md-ellipsis">
+      
+        Discord / Slack / Teams
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#webhook">
+<span class="md-ellipsis">
+      
+        Webhook
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#elasticsearch">
+<span class="md-ellipsis">
+      
+        Elasticsearch
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#splunk">
+<span class="md-ellipsis">
+      
+        Splunk
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#asset-inventory">
+<span class="md-ellipsis">
+      
+        Asset Inventory
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sqlite">
+<span class="md-ellipsis">
+      
+        SQLite
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#postgres">
+<span class="md-ellipsis">
+      
+        Postgres
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mysql">
+<span class="md-ellipsis">
+      
+        MySQL
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#subdomains">
+<span class="md-ellipsis">
+      
+        Subdomains
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#neo4j">
+<span class="md-ellipsis">
+      
+        Neo4j
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cypher-queries-and-tips">
+<span class="md-ellipsis">
+      
+        Cypher Queries and Tips
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#emails">
+<span class="md-ellipsis">
+      
+        Emails
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web-report">
+<span class="md-ellipsis">
+      
+        Web Report
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nmap-xml">
+<span class="md-ellipsis">
+      
+        Nmap XML
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#kafka">
+<span class="md-ellipsis">
+      
+        Kafka
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#rabbitmq">
+<span class="md-ellipsis">
+      
+        RabbitMQ
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#nats">
+<span class="md-ellipsis">
+      
+        NATS
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#zeromq">
+<span class="md-ellipsis">
+      
+        ZeroMQ
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#websocket">
+<span class="md-ellipsis">
+      
+        WebSocket
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#mongodb">
+<span class="md-ellipsis">
+      
+        MongoDB
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#python-api">
+<span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#web_parameters">
+<span class="md-ellipsis">
+      
+        Web_parameters
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../tips_and_tricks/">
+<span class="md-ellipsis">
+    
+  
+    Tips and Tricks
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../advanced/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Usage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../configuration/">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../scan_sanity/">
+<span class="md-ellipsis">
+    
+  
+    Scan Sanity
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/list_of_modules/">
+<span class="md-ellipsis">
+    
+  
+    List of Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/internal_modules/">
+<span class="md-ellipsis">
+    
+  
+    Internal Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/nuclei/">
+<span class="md-ellipsis">
+    
+  
+    Nuclei
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/wayback/">
+<span class="md-ellipsis">
+    
+  
+    Wayback
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/custom_yara_rules/">
+<span class="md-ellipsis">
+    
+  
+    Custom YARA Rules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/lightfuzz/">
+<span class="md-ellipsis">
+    
+  
+    Lightfuzz
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../modules/webbrute/">
+<span class="md-ellipsis">
+    
+  
+    Webbrute
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.1_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    3.0 → 3.1 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.0_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    2.x → 3.0 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../contribution/">
+<span class="md-ellipsis">
+    
+  
+    Contribution
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../release_history/">
+<span class="md-ellipsis">
+    
+  
+    Release History
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../troubleshooting/">
+<span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/">
+<span class="md-ellipsis">
+    
+  
+    Development Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/dev_environment/">
+<span class="md-ellipsis">
+    
+  
+    Setting Up a Dev Environment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core_dependencies/">
+<span class="md-ellipsis">
+    
+  
+    Core Dependencies
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/architecture/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOT Internal Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/module_howto/">
+<span class="md-ellipsis">
+    
+  
+    How to Write a IUKBOT Module
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/preset_validation/">
+<span class="md-ellipsis">
+    
+  
+    Validating &amp; Inspecting Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/tests/">
+<span class="md-ellipsis">
+    
+  
+    Unit Tests
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/discord_bot/">
+<span class="md-ellipsis">
+    
+  
+    Discord Bot Example
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Code Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/scanner/">
+<span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/presets/">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/event/">
+<span class="md-ellipsis">
+    
+  
+    Event
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/target/">
+<span class="md-ellipsis">
+    
+  
+    Target
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/basemodule/">
+<span class="md-ellipsis">
+    
+  
+    BaseModule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOTCore
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9_7" id="__nav_2_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Helpers
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_2_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Helpers
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/command/">
+<span class="md-ellipsis">
+    
+  
+    Command
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/interactsh/">
+<span class="md-ellipsis">
+    
+  
+    Interactsh
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/misc/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/web/">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/wordcloud/">
+<span class="md-ellipsis">
+    
+  
+    Word Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="output">Output</h1>
+<p>By default, IUKBOT saves its output in TXT, JSON, and CSV formats. The filenames are logged at the end of each scan:</p>
+<p>Every IUKBOT scan gets a unique and mildly-entertaining name like <strong><code>demonic_jimmy</code></strong>. Output for that scan, including scan stats and any web screenshots, etc., are saved to a folder by that name in <code>~/.iukbot/scans</code>. The most recent 20 scans are kept, and older ones are removed. You can change the location of IUKBOT's output with <code>--output</code>, and you can also pick a custom scan name with <code>--name</code>.</p>
+<p>If you reuse a scan name, it will append to its original output files and leverage the previous.</p>
+<h2 id="output-modules">Output Modules</h2>
+<p>Multiple simultaneous output formats are possible because of <strong>output modules</strong>. Output modules are similar to normal modules except they are enabled with <code>-om</code>.</p>
+<p>By default, <code>csv</code>, <code>txt</code>, and <code>json</code> output modules are always enabled. The <code>-om</code> flag is <strong>additive</strong> -- it adds modules on top of the defaults:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># default output: csv, txt, json</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-f<span style="color: #6E7681"> </span>subdomain-enum
+
+<span style="color: #8B949E; font-style: italic"># add discord on top of defaults (csv + txt + json + discord)</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-f<span style="color: #6E7681"> </span>subdomain-enum<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>discord
+
+<span style="color: #8B949E; font-style: italic"># add multiple output modules</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-f<span style="color: #6E7681"> </span>subdomain-enum<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>discord<span style="color: #6E7681"> </span>slack
+</code></pre></div>
+<p>To remove default output modules, use <code>-eom</code> (<code>--exclude-output-modules</code>):</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># only json output (exclude csv and txt)</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-f<span style="color: #6E7681"> </span>subdomain-enum<span style="color: #6E7681"> </span>-eom<span style="color: #6E7681"> </span>csv<span style="color: #6E7681"> </span>txt
+</code></pre></div>
+<p>In a preset YAML, the same behavior applies:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">my_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">discord</span><span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># added on top of defaults</span>
+
+<span style="color: #7EE787">exclude_output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">csv</span><span style="color: #6E7681">  </span><span style="color: #8B949E; font-style: italic"># remove csv from defaults</span>
+</code></pre></div>
+<h3 id="stdout">STDOUT</h3>
+<p>The <code>stdout</code> output module is what you see when you execute IUKBOT in the terminal. By default it looks the same as the <a href="#txt"><code>txt</code></a> module, but it has options you can customize. You can filter by event type, choose the data format (<code>text</code>, <code>json</code>), and which fields you want to see:</p>
+<!-- IUKBOT MODULE OPTIONS STDOUT -->
+<table>
+<thead>
+<tr>
+<th>Config Option</th>
+<th>Type</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>modules.stdout.accept_dupes</td>
+<td>bool</td>
+<td>Whether to show duplicate events, default True</td>
+<td>True</td>
+</tr>
+<tr>
+<td>modules.stdout.event_fields</td>
+<td>list</td>
+<td>Which event fields to display</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.stdout.event_types</td>
+<td>list</td>
+<td>Which events to display, default all event types</td>
+<td>[]</td>
+</tr>
+<tr>
+<td>modules.stdout.format</td>
+<td>Literal['text', 'json']</td>
+<td>Which text format to display, choices: text,json</td>
+<td>text</td>
+</tr>
+<tr>
+<td>modules.stdout.in_scope_only</td>
+<td>bool</td>
+<td>Whether to only show in-scope events</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<!-- END IUKBOT MODULE OPTIONS STDOUT -->
+<h3 id="txt">TXT</h3>
+<p><code>txt</code> output is tab-delimited, so it's easy to grep:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># grep out only the DNS_NAMEs</span>
+cat<span style="color: #6E7681"> </span>~/.iukbot/scans/extreme_johnny/output.txt<span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span><span style="color: #6E7681"> </span>grep<span style="color: #6E7681"> </span><span style="color: #A5D6FF">'[DNS_NAME]'</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span><span style="color: #6E7681"> </span>cut<span style="color: #6E7681"> </span>-f2
+evilcorp.com
+www.evilcorp.com
+mail.evilcorp.com
+</code></pre></div>
+<h3 id="csv">CSV</h3>
+<p>The <code>csv</code> output module produces a CSV like this:</p>
+<table>
+<thead>
+<tr>
+<th>Event type</th>
+<th>Event data</th>
+<th>IP Address</th>
+<th>Source Module</th>
+<th>Scope Distance</th>
+<th>Event Tags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS_NAME</td>
+<td>evilcorp.com</td>
+<td>1.2.3.4</td>
+<td>TARGET</td>
+<td>0</td>
+<td>a-record,cdn,distance-0,domain,github,in-scope,mx-record,ns-record,resolved,soa-record,target,txt-record</td>
+</tr>
+<tr>
+<td>DNS_NAME</td>
+<td>www.evilcorp.com</td>
+<td>2.3.4.5</td>
+<td>certspotter</td>
+<td>0</td>
+<td>a-record,aaaa-record,cdn,cname-record,distance-0,github,in-scope,resolved,subdomain</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>http://www.evilcorp.com</td>
+<td>2.3.4.5</td>
+<td>http</td>
+<td>0</td>
+<td>a-record,aaaa-record,cdn,cname-record,distance-0,github,in-scope,resolved,subdomain</td>
+</tr>
+<tr>
+<td>DNS_NAME</td>
+<td>admin.evilcorp.com</td>
+<td>5.6.7.8</td>
+<td>otx</td>
+<td>0</td>
+<td>a-record,aaaa-record,azure,cloud,cname-record,distance-0,in-scope,resolved,subdomain</td>
+</tr>
+</tbody>
+</table>
+<h3 id="json">JSON</h3>
+<p>If you manually enable the <code>json</code> output module, it will go to stdout:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>json<span style="color: #6E7681"> </span><span style="color: #E6EDF3">|</span><span style="color: #6E7681"> </span>jq
+</code></pre></div>
+<p>You will then see <a href="../events/">events</a> like this:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #E6EDF3">{</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"type"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"IP_ADDRESS"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"id"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"IP_ADDRESS:13cd09c2adf0860a582240229cd7ad1dccdb5eb1"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"data"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"1.2.3.4"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"scope_distance"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"scan"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"SCAN:64c0e076516ae7aa6502fd99489693d0d5ec26cc"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"timestamp"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">1688518967.740472</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"resolved_hosts"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #A5D6FF">"1.2.3.4"</span><span style="color: #E6EDF3">],</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"parent"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"DNS_NAME:2da045542abbf86723f22383d04eb453e573723c"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"tags"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">[</span><span style="color: #A5D6FF">"distance-1"</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"ipv4"</span><span style="color: #E6EDF3">,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"internal"</span><span style="color: #E6EDF3">],</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"module"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"A"</span><span style="color: #E6EDF3">,</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">"module_sequence"</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"A"</span>
+<span style="color: #E6EDF3">}</span>
+</code></pre></div>
+<p>String-typed events use the <code>data</code> key (as above); structured events like <code>HTTP_RESPONSE</code> and <code>FINDING</code> use <code>data_json</code> (a dict) instead. See <a href="../events/">Events</a> for details.</p>
+<p>You can filter on the JSON output with <code>jq</code>:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># pull out only the .data attribute of every DNS_NAME</span>
+$<span style="color: #6E7681"> </span>jq<span style="color: #6E7681"> </span>-r<span style="color: #6E7681"> </span><span style="color: #A5D6FF">'select(.type=="DNS_NAME") | .data'</span><span style="color: #6E7681"> </span>~/.iukbot/scans/extreme_johnny/output.json
+evilcorp.com
+www.evilcorp.com
+mail.evilcorp.com
+</code></pre></div>
+<h3 id="discord-slack-teams">Discord / Slack / Teams</h3>
+<p>IUKBOT supports output via webhooks to <code>discord</code>, <code>slack</code>, and <code>teams</code>. To use them, you need to enable the output module and configure a webhook URL.</p>
+<p>Via preset:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">discord_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">discord</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">discord</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">webhook_url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">https://discord.com/api/webhooks/1234/deadbeef</span>
+</code></pre></div>
+<p>Via command line:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>discord<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.discord.webhook_url<span style="color: #FF7B72; font-weight: bold">=</span>https://discord.com/api/webhooks/1234/deadbeef
+</code></pre></div>
+<p>By default, only <code>FINDING</code> events are sent, but this can be customized by setting <code>event_types</code> in the config like so:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">discord_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">discord</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">discord</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">webhook_url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">https://discord.com/api/webhooks/1234/deadbeef</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">event_types</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">FINDING</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">STORAGE_BUCKET</span>
+</code></pre></div>
+<p>...or on the command line:
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>discord<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.discord.webhook_url<span style="color: #FF7B72; font-weight: bold">=</span>https://discord.com/api/webhooks/1234/deadbeef<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.discord.event_types<span style="color: #FF7B72; font-weight: bold">=[</span><span style="color: #A5D6FF">"STORAGE_BUCKET"</span>,<span style="color: #A5D6FF">"FINDING"</span><span style="color: #FF7B72; font-weight: bold">]</span>
+</code></pre></div></p>
+<p>You can also filter on the severity of <code>FINDING</code> events by setting <code>min_severity</code>:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">discord_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">discord</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">discord</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">webhook_url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">https://discord.com/api/webhooks/1234/deadbeef</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">min_severity</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">HIGH</span>
+</code></pre></div>
+<h3 id="webhook">Webhook</h3>
+<p>The <code>webhook</code> output module sends <a href="../events/">events</a> in JSON format to a desired HTTP endpoint.</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># POST scan results to localhost</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>webhook<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.webhook.url<span style="color: #FF7B72; font-weight: bold">=</span>http://localhost:8000
+</code></pre></div>
+<p>You can customize the HTTP method if needed. Authentication is also supported:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">webhook_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">webhook</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">webhook</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">https://localhost:8000</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">method</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">PUT</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># Authorization: Bearer</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">bearer</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">&lt;bearer_token&gt;</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># OR</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">username</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">bob</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">password</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">P@ssw0rd</span>
+</code></pre></div>
+<h3 id="elasticsearch">Elasticsearch</h3>
+<ul>
+<li>Step 1: Spin up a quick Elasticsearch docker image</li>
+</ul>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>docker<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>-d<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">9200</span>:9200<span style="color: #6E7681"> </span>--name<span style="color: #FF7B72; font-weight: bold">=</span>iukbot-elastic<span style="color: #6E7681"> </span>--v<span style="color: #6E7681"> </span><span style="color: #A5D6FF">"</span><span style="color: #FF7B72">$(</span><span style="color: #E6EDF3">pwd</span><span style="color: #FF7B72">)</span><span style="color: #A5D6FF">/elastic_data:/usr/share/elasticsearch/data"</span><span style="color: #6E7681"> </span>-e<span style="color: #6E7681"> </span><span style="color: #79C0FF">ELASTIC_PASSWORD</span><span style="color: #FF7B72; font-weight: bold">=</span>iukbotislife<span style="color: #6E7681"> </span>-m<span style="color: #6E7681"> </span>1GB<span style="color: #6E7681"> </span>docker.elastic.co/elasticsearch/elasticsearch:8.16.0
+</code></pre></div>
+<ul>
+<li>Step 2: Execute a scan with <code>elastic</code> output module</li>
+</ul>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># send scan results directly to elasticsearch</span>
+<span style="color: #8B949E; font-style: italic"># note: you can replace "iukbot" with your own index name</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>elastic<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span><span style="color: #79C0FF">\</span>
+<span style="color: #6E7681">  </span>modules.elastic.url<span style="color: #FF7B72; font-weight: bold">=</span>https://localhost:9200/iukbot/_doc<span style="color: #6E7681"> </span><span style="color: #79C0FF">\</span>
+<span style="color: #6E7681">  </span>modules.elastic.password<span style="color: #FF7B72; font-weight: bold">=</span>iukbotislife
+</code></pre></div>
+<p>Alternatively, via a preset:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">elastic_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">elastic</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">elastic</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">http://localhost:9200/iukbot/_doc</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">password</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbotislife</span>
+</code></pre></div>
+<h3 id="splunk">Splunk</h3>
+<p>The <code>splunk</code> output module sends <a href="../events/">events</a> in JSON format to a desired splunk instance via <a href="https://docs.splunk.com/Documentation/Splunk/9.2.0/Data/UsetheHTTPEventCollector">HEC</a>.</p>
+<p>You can customize this output with the following config options:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">splunk_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">splunk</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">splunk</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># The full URL with the URI `/services/collector/event`</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">https://localhost:8088/services/collector/event</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># Generated from splunk webui</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">hectoken</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># Defaults to `main` if not set</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">index</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">my-specific-index</span>
+<span style="color: #6E7681">      </span><span style="color: #8B949E; font-style: italic"># Defaults to `iukbot` if not set</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">source</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">/my/source.json</span>
+</code></pre></div>
+<h3 id="asset-inventory">Asset Inventory</h3>
+<p>The <code>asset_inventory</code> module produces a CSV like this:</p>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Provider</th>
+<th>IP(s)</th>
+<th>Status</th>
+<th>Open Ports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>evilcorp.com</td>
+<td>github</td>
+<td>1.2.3.4</td>
+<td>Active</td>
+<td>80,443</td>
+</tr>
+<tr>
+<td>www.evilcorp.com</td>
+<td>github</td>
+<td>2.3.4.5</td>
+<td>Active</td>
+<td>22,80,443</td>
+</tr>
+<tr>
+<td>admin.evilcorp.com</td>
+<td>azure</td>
+<td>5.6.7.8</td>
+<td>N/A</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sqlite">SQLite</h3>
+<p>The <code>sqlite</code> output module produces a SQLite database containing all events, scans, and targets. By default, it will be saved in the scan directory as <code>output.sqlite</code>.</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># specifying a custom database path</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>sqlite<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.sqlite.database<span style="color: #FF7B72; font-weight: bold">=</span>/tmp/iukbot.sqlite
+</code></pre></div>
+<h3 id="postgres">Postgres</h3>
+<p>The <code>postgres</code> output module allows you to ingest events, scans, and targets into a Postgres database. By default, it will connect to the server on <code>localhost</code> with a username of <code>postgres</code> and password of <code>iukbotislife</code>. You can change this behavior in the config.</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># specifying an alternate database</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>postgres<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.postgres.database<span style="color: #FF7B72; font-weight: bold">=</span>custom_iukbot_db
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><span class="filename">postgres_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">postgres</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">postgres</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">host</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">psq.fsociety.local</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">database</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">custom_iukbot_db</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">port</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">5432</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">username</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">postgres</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">password</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbotislife</span>
+</code></pre></div>
+<h3 id="mysql">MySQL</h3>
+<p>The <code>mysql</code> output module allows you to ingest events, scans, and targets into a MySQL database. By default, it will connect to the server on <code>localhost</code> with a username of <code>root</code> and password of <code>iukbotislife</code>. You can change this behavior in the config.</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># specifying an alternate database</span>
+iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>mysql<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.mysql.database<span style="color: #FF7B72; font-weight: bold">=</span>custom_iukbot_db
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><span class="filename">mysql_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mysql</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">mysql</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">host</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mysql.fsociety.local</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">database</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">custom_iukbot_db</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">port</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">3306</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">username</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">root</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">password</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbotislife</span>
+</code></pre></div>
+<h3 id="subdomains">Subdomains</h3>
+<p>The <code>subdomains</code> output module produces simple text file containing only in-scope and resolved subdomains:</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">subdomains.txt</span><pre style="line-height: 125%;"><span></span><code>evilcorp.com
+www.evilcorp.com
+mail.evilcorp.com
+portal.evilcorp.com
+</code></pre></div>
+<h3 id="neo4j">Neo4j</h3>
+<p>Neo4j is the funnest (and prettiest) way to view and interact with IUKBOT data.</p>
+<ul>
+<li>You can get Neo4j up and running with a single docker command:</li>
+</ul>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic"># start Neo4j in the background with docker</span>
+docker<span style="color: #6E7681"> </span>run<span style="color: #6E7681"> </span>-d<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">7687</span>:7687<span style="color: #6E7681"> </span>-p<span style="color: #6E7681"> </span><span style="color: #A5D6FF">7474</span>:7474<span style="color: #6E7681"> </span>-v<span style="color: #6E7681"> </span><span style="color: #A5D6FF">"</span><span style="color: #FF7B72">$(</span><span style="color: #E6EDF3">pwd</span><span style="color: #FF7B72">)</span><span style="color: #A5D6FF">/neo4j/:/data/"</span><span style="color: #6E7681"> </span>-e<span style="color: #6E7681"> </span><span style="color: #79C0FF">NEO4J_AUTH</span><span style="color: #FF7B72; font-weight: bold">=</span>neo4j/iukbotislife<span style="color: #6E7681"> </span>neo4j
+</code></pre></div>
+<ul>
+<li>After that, run iukbot with <code>-om neo4j</code></li>
+</ul>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-f<span style="color: #6E7681"> </span>subdomain-enum<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-om<span style="color: #6E7681"> </span>neo4j
+</code></pre></div>
+<ul>
+<li>Log in at <a href="http://localhost:7474">http://localhost:7474</a> with <code>neo4j</code> / <code>iukbotislife</code></li>
+</ul>
+<h3 id="cypher-queries-and-tips">Cypher Queries and Tips</h3>
+<p>Neo4j uses the Cypher Query Language for its graph query language. Cypher uses common clauses to craft relational queries and present the desired data in multiple formats.</p>
+<p>Cypher queries can be broken down into three required pieces; selection, filter, and presentation. The selection piece identifies what data that will be searched against - 90% of the time the "MATCH" clause will be enough but there are means to read from csv or json data files. In all of these examples the "MATCH" clause will be used. The filter piece helps to focus in on the required data and used the "WHERE" clause to accomplish this effort (most basic operators can be used). Finally, the presentation section identifies how the data should be presented back to the querier. While neo4j is a graph database, it can be used in a traditional table view.</p>
+<p>A simple query to grab every URL event with ".com" in the IUKBOT data field would look like this:
+<code>MATCH (u:URL) WHERE u.data contains ".com" RETURN u</code></p>
+<p>In this query the following can be identified:
+- Within the MATCH statement "u" is a variable and can be any value needed by the user while the "URL" label is a direct relationship to the IUKBOT event type.
+- The WHERE statement allows the query to filter on any of the IUKBOT event properties like data, tag, or even the label itself.
+- The RETURN statement is a general presentation of the whole URL event but this can be narrowed down to present any of the specific properties of the IUKBOT event (<code>RETURN u.data, u.tags</code>).</p>
+<p>The following are a few recommended queries to get started with:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">// Get all "in-scope" DNS Nodes and return just data and tags properties</span>
+<span style="color: #FF7B72">MATCH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(n:DNS_NAME)</span>
+<span style="color: #FF7B72">WHERE</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"in-scope"</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">IN</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n.tags</span>
+<span style="color: #FF7B72">RETURN</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n.data,</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n.tags</span>
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">// Get the count of labels/IUKBOT events in the Neo4j Database</span>
+<span style="color: #FF7B72">MATCH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(n)</span>
+<span style="color: #FF7B72">RETURN</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">labels(n),</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">count(n)</span>
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">// Get a graph of open ports associated with each domain</span>
+<span style="color: #FF7B72">MATCH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">z</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">=</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">((n:DNS_NAME)</span><span style="color: #6E7681"> </span><span style="color: #FF7B72; font-weight: bold">--&gt;</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(p:OPEN_TCP_PORT))</span>
+<span style="color: #FF7B72">RETURN</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">z</span>
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">// Get all domains and IP addresses with open TCP ports</span>
+<span style="color: #FF7B72">MATCH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(n)</span><span style="color: #6E7681"> </span><span style="color: #FF7B72; font-weight: bold">--&gt;</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(p:OPEN_TCP_PORT)</span>
+<span style="color: #FF7B72">WHERE</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">"in-scope"</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">in</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n.tags</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">and</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(n:DNS_NAME</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">or</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n:IP_ADDRESS)</span>
+<span style="color: #FF7B72">WITH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">*,</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">TAIL(SPLIT(p.data,</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">':'</span><span style="color: #E6EDF3">))</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">AS</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">port</span>
+<span style="color: #FF7B72">RETURN</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n.data,</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">collect</span><span style="color: #E6EDF3">(</span><span style="color: #FF7B72">distinct</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">port)</span>
+</code></pre></div>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code><span style="color: #8B949E; font-style: italic">// Clear the database</span>
+<span style="color: #FF7B72">MATCH</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">(n)</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">DETACH</span><span style="color: #6E7681"> </span><span style="color: #FF7B72">DELETE</span><span style="color: #6E7681"> </span><span style="color: #E6EDF3">n</span>
+</code></pre></div>
+<p>This is not an exhaustive list of clauses, filters, or other means to use cypher and should be considered a starting point. To build more advanced queries consider reading Neo4j's Cypher <a href="https://neo4j.com/docs/cypher-manual/current/introduction/">documentation</a>.</p>
+<p>Additional note: these sample queries are dependent on the existence of the data in the target neo4j database.</p>
+<h3 id="emails">Emails</h3>
+<p>The <code>emails</code> output module writes any email addresses found belonging to the target domain to a file (<code>emails.txt</code> by default).</p>
+<h3 id="web-report">Web Report</h3>
+<p>The <code>web_report</code> output module generates a markdown report of web assets, including URLs, technologies, and findings.</p>
+<h3 id="nmap-xml">Nmap XML</h3>
+<p>The <code>nmap_xml</code> output module exports open ports, DNS names, IP addresses, and protocols in Nmap XML format for compatibility with tools that consume Nmap output.</p>
+<h3 id="kafka">Kafka</h3>
+<p>The <code>kafka</code> output module publishes events as JSON to a Kafka topic.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">kafka_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">kafka</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">kafka</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">bootstrap_servers</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">localhost:9092</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">topic</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbot_events</span>
+</code></pre></div>
+<h3 id="rabbitmq">RabbitMQ</h3>
+<p>The <code>rabbitmq</code> output module publishes events as JSON to a RabbitMQ queue.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">rabbitmq_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">rabbitmq</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">rabbitmq</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">amqp://guest:guest@localhost/</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">queue</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbot_events</span>
+</code></pre></div>
+<h3 id="nats">NATS</h3>
+<p>The <code>nats</code> output module publishes events as JSON to a NATS subject.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">nats_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nats</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">nats</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">servers</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">        </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">nats://localhost:4222</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">subject</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbot_events</span>
+</code></pre></div>
+<h3 id="zeromq">ZeroMQ</h3>
+<p>The <code>zeromq</code> output module publishes events as JSON to a ZeroMQ PUB socket.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">zeromq_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">zeromq</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">zeromq</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">zmq_address</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">tcp://localhost:5555</span>
+</code></pre></div>
+<h3 id="websocket">WebSocket</h3>
+<p>The <code>websocket</code> output module streams events as JSON to a WebSocket endpoint. Set <code>token</code> to send an <code>Authorization: Bearer</code> header.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">websocket_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">websocket</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">websocket</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">url</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">ws://localhost:8080</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">token</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">my-auth-token</span>
+</code></pre></div>
+<h3 id="mongodb">MongoDB</h3>
+<p>The <code>mongo</code> output module sends events to a MongoDB database.</p>
+<div class="highlight" style="background: #0d1117"><span class="filename">mongo_preset.yml</span><pre style="line-height: 125%;"><span></span><code><span style="color: #7EE787">output_modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #E6EDF3">-</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mongo</span>
+
+<span style="color: #7EE787">config</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">  </span><span style="color: #7EE787">modules</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">    </span><span style="color: #7EE787">mongo</span><span style="color: #E6EDF3">:</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">uri</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">mongodb://localhost:27017</span>
+<span style="color: #6E7681">      </span><span style="color: #7EE787">database</span><span style="color: #E6EDF3">:</span><span style="color: #6E7681"> </span><span style="color: #A5D6FF">iukbot</span>
+</code></pre></div>
+<h3 id="python-api">Python API</h3>
+<p>The <code>python</code> output module is used when running IUKBOT via the Python API. It enables programmatic access to events as they are produced. See the <a href="../../dev/">Developer Documentation</a> for details.</p>
+<h3 id="web_parameters">Web_parameters</h3>
+<p>The <code>web_parameters</code> output module will utilize IUKBOT web parameter extraction capabilities, and output the resulting parameters to a file (web_parameters.txt, by default). Web parameter extraction is disabled by default, but will automatically be enabled when a module is included that consumes WEB_PARAMETER events (including the <code>web_parameters</code> output module itself).</p>
+<p>This can be useful for those who want to discover new common web parameters or those which may be associated with a specific target or organization. This could be very useful for further parameter bruteforcing, or even fed back into iukbot via the paramminer modules. For example:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot<span style="color: #6E7681"> </span>-t<span style="color: #6E7681"> </span>evilcorp.com<span style="color: #6E7681"> </span>-m<span style="color: #6E7681"> </span>paramminer_getparams<span style="color: #6E7681"> </span>-c<span style="color: #6E7681"> </span>modules.paramminer_getparams.wordlist<span style="color: #FF7B72; font-weight: bold">=</span>/path/to/your/new/wordlist.txt
+</code></pre></div>
+<p><a class="md-button md-button--primary" href="../tips_and_tricks/">Next Up: Tips and Tricks --&gt;</a> </p>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 Iqbal Uddin Khan. Modified fork of BBOT by Black Lantern Security. Licensed under AGPLv3.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/iqbalsound/iukbot" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.tabs", "navigation.sections", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../../javascripts/tablesort.js"></script>
+<script src="../../javascripts/tablesort.min.js"></script>
+<script src="../../javascripts/vega@5.js"></script>
+<script src="../../javascripts/vega-lite@5.js"></script>
+<script src="../../javascripts/vega-embed@6.js"></script>
+</body>
+</html>

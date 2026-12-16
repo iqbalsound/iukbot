@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="IUKBOT: OSINT and recon automation (free and open source, AGPLv3). Modified fork of BBOT." name="description"/>
+<meta content="Iqbal Uddin Khan" name="author"/>
+<link href="https://iqbalsound.github.io/iukbot/modules/lightfuzz/" rel="canonical"/>
+<link href="../custom_yara_rules/" rel="prev"/>
+<link href="../webbrute/" rel="next"/>
+<link href="../../favicon.png" rel="icon"/>
+<meta content="mkdocs-1.6.1, mkdocs-material-9.8.0" name="generator"/>
+<title>Lightfuzz - IUKBOT Docs</title>
+<link href="../../assets/stylesheets/main.57a0d79d.min.css" rel="stylesheet"/>
+<link href="../../assets/stylesheets/palette.fb2fffe2.min.css" rel="stylesheet"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback" rel="stylesheet"/>
+<style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+<link href="../../assets/_mkdocstrings.css" rel="stylesheet"/>
+<script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+<link href="../../assets/stylesheets/extra-style.uve_7j1f.min.css" rel="stylesheet"/></head>
+<body data-md-color-accent="deep-orange" data-md-color-primary="black" data-md-color-scheme="slate" dir="ltr">
+<input autocomplete="off" class="md-toggle" data-md-toggle="drawer" id="__drawer" type="checkbox"/>
+<input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
+<label class="md-overlay" for="__drawer"></label>
+<div data-md-component="skip">
+<a class="md-skip" href="#lightfuzz">
+          Skip to content
+        </a>
+</div>
+<div data-md-component="announce">
+</div>
+<header class="md-header" data-md-component="header">
+<nav aria-label="Header" class="md-header__inner md-grid">
+<a aria-label="IUKBOT Docs" class="md-header__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+<label class="md-header__button md-icon" for="__drawer">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+</label>
+<div class="md-header__title" data-md-component="header-title">
+<div class="md-header__ellipsis">
+<div class="md-header__topic">
+<span class="md-ellipsis">
+            IUKBOT Docs
+          </span>
+</div>
+<div class="md-header__topic" data-md-component="header-topic">
+<span class="md-ellipsis">
+            
+              Lightfuzz
+            
+          </span>
+</div>
+</div>
+</div>
+<form class="md-header__option" data-md-component="palette">
+<input aria-hidden="true" class="md-option" data-md-color-accent="deep-orange" data-md-color-media="" data-md-color-primary="black" data-md-color-scheme="slate" id="__palette_0" name="__palette" type="radio"/>
+</form>
+<script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+<label class="md-header__button md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+</label>
+<div class="md-search" data-md-component="search" role="dialog">
+<label class="md-search__overlay" for="__search"></label>
+<div class="md-search__inner" role="search">
+<form class="md-search__form" name="search">
+<input aria-label="Search" autocapitalize="off" autocomplete="off" autocorrect="off" class="md-search__input" data-md-component="search-query" name="query" placeholder="Search" required="" spellcheck="false" type="text"/>
+<label class="md-search__icon md-icon" for="__search">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+</label>
+<nav aria-label="Search" class="md-search__options">
+<button aria-label="Clear" class="md-search__icon md-icon" tabindex="-1" title="Clear" type="reset">
+<svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+</button>
+</nav>
+</form>
+<div class="md-search__output">
+<div class="md-search__scrollwrap" data-md-scrollfix="" tabindex="0">
+<div class="md-search-result" data-md-component="search-result">
+<div class="md-search-result__meta">
+            Initializing search
+          </div>
+<ol class="md-search-result__list" role="presentation"></ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-header__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+</nav>
+</header>
+<div class="md-container" data-md-component="container">
+<nav aria-label="Tabs" class="md-tabs" data-md-component="tabs">
+<div class="md-grid">
+<ul class="md-tabs__list">
+<li class="md-tabs__item md-tabs__item--active">
+<a class="md-tabs__link" href="../..">
+          
+  
+  
+  User Manual
+
+        </a>
+</li>
+<li class="md-tabs__item">
+<a class="md-tabs__link" href="../../dev/">
+          
+  
+  
+  Developer Manual
+
+        </a>
+</li>
+</ul>
+</div>
+</nav>
+<main class="md-main" data-md-component="main">
+<div class="md-main__inner md-grid">
+<div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+<div class="md-sidebar__scrollwrap">
+<div class="md-sidebar__inner">
+<nav aria-label="Navigation" class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" data-md-level="0">
+<label class="md-nav__title" for="__drawer">
+<a aria-label="IUKBOT Docs" class="md-nav__button md-logo" data-md-component="logo" href="../.." title="IUKBOT Docs">
+<img alt="logo" src="../../iukbot.png"/>
+</a>
+    IUKBOT Docs
+  </label>
+<div class="md-nav__source">
+<a class="md-source" data-md-component="source" href="https://github.com/iqbalsound/iukbot" title="Go to repository">
+<div class="md-source__icon md-icon">
+<svg viewbox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"></path></svg>
+</div>
+<div class="md-source__repository">
+    iqbalsound/iukbot
+  </div>
+</a>
+</div>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    User Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    User Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_1" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_1" id="__nav_1_1_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_1_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_1">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../..">
+<span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../how_it_works/">
+<span class="md-ellipsis">
+    
+  
+    How it Works
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../comparison/">
+<span class="md-ellipsis">
+    
+  
+    Comparison to Other Tools
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Scanning
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_2_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Scanning
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/">
+<span class="md-ellipsis">
+    
+  
+    Scanning Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_2_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_2_2" id="__nav_1_2_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_2_2_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_1_2_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Presets
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/presets/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/presets_list/">
+<span class="md-ellipsis">
+    
+  
+    List of Presets
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/events/">
+<span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/output/">
+<span class="md-ellipsis">
+    
+  
+    Output
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/tips_and_tricks/">
+<span class="md-ellipsis">
+    
+  
+    Tips and Tricks
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/advanced/">
+<span class="md-ellipsis">
+    
+  
+    Advanced Usage
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/configuration/">
+<span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../scanning/scan_sanity/">
+<span class="md-ellipsis">
+    
+  
+    Scan Sanity
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+<input checked="" class="md-nav__toggle md-toggle" id="__nav_1_3" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="true" aria-labelledby="__nav_1_3_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_3">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../list_of_modules/">
+<span class="md-ellipsis">
+    
+  
+    List of Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../internal_modules/">
+<span class="md-ellipsis">
+    
+  
+    Internal Modules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../nuclei/">
+<span class="md-ellipsis">
+    
+  
+    Nuclei
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../wayback/">
+<span class="md-ellipsis">
+    
+  
+    Wayback
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../custom_yara_rules/">
+<span class="md-ellipsis">
+    
+  
+    Custom YARA Rules
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--active">
+<input class="md-nav__toggle md-toggle" id="__toc" type="checkbox"/>
+<label class="md-nav__link md-nav__link--active" for="__toc">
+<span class="md-ellipsis">
+    
+  
+    Lightfuzz
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<a class="md-nav__link md-nav__link--active" href="./">
+<span class="md-ellipsis">
+    
+  
+    Lightfuzz
+  
+
+    
+  </span>
+</a>
+<nav aria-label="Table of contents" class="md-nav md-nav--secondary">
+<label class="md-nav__title" for="__toc">
+<span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+<ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#philosophy">
+<span class="md-ellipsis">
+      
+        Philosophy
+      
+    </span>
+</a>
+<nav aria-label="Philosophy" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-lightfuzz">
+<span class="md-ellipsis">
+      
+        What is Lightfuzz?
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-lightfuzz-not">
+<span class="md-ellipsis">
+      
+        What is Lightfuzz NOT?
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#false-positives">
+<span class="md-ellipsis">
+      
+        False Positives
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#findings-severity-and-confidence">
+<span class="md-ellipsis">
+      
+        Findings, Severity, and Confidence
+      
+    </span>
+</a>
+<nav aria-label="Findings, Severity, and Confidence" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#severity">
+<span class="md-ellipsis">
+      
+        Severity
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#confidence">
+<span class="md-ellipsis">
+      
+        Confidence
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#submodules">
+<span class="md-ellipsis">
+      
+        Submodules
+      
+    </span>
+</a>
+<nav aria-label="Submodules" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cmdi-command-injection">
+<span class="md-ellipsis">
+      
+        cmdi (Command Injection)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#crypto-cryptography">
+<span class="md-ellipsis">
+      
+        crypto (Cryptography)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#path-path-traversal">
+<span class="md-ellipsis">
+      
+        path (Path Traversal)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#serial-deserialization">
+<span class="md-ellipsis">
+      
+        serial (Deserialization)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sqli-sql-injection">
+<span class="md-ellipsis">
+      
+        sqli (SQL Injection)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssti-server-side-template-injection">
+<span class="md-ellipsis">
+      
+        ssti (Server-side Template Injection)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#xss-cross-site-scripting">
+<span class="md-ellipsis">
+      
+        xss (Cross-site Scripting)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#esi-edge-side-includes">
+<span class="md-ellipsis">
+      
+        esi (Edge Side Includes)
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssrf-server-side-request-forgery">
+<span class="md-ellipsis">
+      
+        ssrf (Server-Side Request Forgery)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#submodule-details">
+<span class="md-ellipsis">
+      
+        Submodule Details
+      
+    </span>
+</a>
+<nav aria-label="Submodule Details" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#cmdi-command-injection_1">
+<span class="md-ellipsis">
+      
+        cmdi — Command Injection
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#sqli-sql-injection_1">
+<span class="md-ellipsis">
+      
+        sqli — SQL Injection
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#xss-cross-site-scripting_1">
+<span class="md-ellipsis">
+      
+        xss — Cross-Site Scripting
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#path-path-traversal_1">
+<span class="md-ellipsis">
+      
+        path — Path Traversal
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssti-server-side-template-injection_1">
+<span class="md-ellipsis">
+      
+        ssti — Server-Side Template Injection
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#crypto-cryptography-probe">
+<span class="md-ellipsis">
+      
+        crypto — Cryptography Probe
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#serial-unsafe-deserialization">
+<span class="md-ellipsis">
+      
+        serial — Unsafe Deserialization
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#esi-edge-side-includes_1">
+<span class="md-ellipsis">
+      
+        esi — Edge Side Includes
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#ssrf-server-side-request-forgery_1">
+<span class="md-ellipsis">
+      
+        ssrf — Server-Side Request Forgery
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#waf-handling">
+<span class="md-ellipsis">
+      
+        WAF Handling
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#presets">
+<span class="md-ellipsis">
+      
+        Presets
+      
+    </span>
+</a>
+<nav aria-label="Presets" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#-p-lightfuzz-light">
+<span class="md-ellipsis">
+      
+        -p lightfuzz-light
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#-p-lightfuzz">
+<span class="md-ellipsis">
+      
+        -p lightfuzz
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#-p-lightfuzz-heavy">
+<span class="md-ellipsis">
+      
+        -p lightfuzz-heavy
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#-p-lightfuzz-max">
+<span class="md-ellipsis">
+      
+        -p lightfuzz-max
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#-p-lightfuzz-xss">
+<span class="md-ellipsis">
+      
+        -p lightfuzz-xss
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#spider-preset">
+<span class="md-ellipsis">
+      
+        Spider Preset
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#usage">
+<span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+</a>
+<nav aria-label="Usage" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#selecting-specific-submodules">
+<span class="md-ellipsis">
+      
+        Selecting Specific Submodules
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#http-method-switching">
+<span class="md-ellipsis">
+      
+        HTTP Method Switching
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../webbrute/">
+<span class="md-ellipsis">
+    
+  
+    Webbrute
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_4" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Migration
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_4_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_4">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.1_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    3.0 → 3.1 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../migration/3.0_breaking_changes/">
+<span class="md-ellipsis">
+    
+  
+    2.x → 3.0 Breaking Changes
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--section md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_1_5" type="checkbox"/>
+<label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="">
+<span class="md-ellipsis">
+    
+  
+    Misc
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_1_5_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_1_5">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Misc
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../contribution/">
+<span class="md-ellipsis">
+    
+  
+    Contribution
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../release_history/">
+<span class="md-ellipsis">
+    
+  
+    Release History
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../troubleshooting/">
+<span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Developer Manual
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_label" class="md-nav" data-md-level="1">
+<label class="md-nav__title" for="__nav_2">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Developer Manual
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/">
+<span class="md-ellipsis">
+    
+  
+    Development Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/dev_environment/">
+<span class="md-ellipsis">
+    
+  
+    Setting Up a Dev Environment
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core_dependencies/">
+<span class="md-ellipsis">
+    
+  
+    Core Dependencies
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/architecture/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOT Internal Architecture
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/module_howto/">
+<span class="md-ellipsis">
+    
+  
+    How to Write a IUKBOT Module
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/preset_validation/">
+<span class="md-ellipsis">
+    
+  
+    Validating &amp; Inspecting Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/tests/">
+<span class="md-ellipsis">
+    
+  
+    Unit Tests
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/discord_bot/">
+<span class="md-ellipsis">
+    
+  
+    Discord Bot Example
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Code Reference
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_9">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Reference
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/scanner/">
+<span class="md-ellipsis">
+    
+  
+    Scanner
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/presets/">
+<span class="md-ellipsis">
+    
+  
+    Presets
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/event/">
+<span class="md-ellipsis">
+    
+  
+    Event
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/target/">
+<span class="md-ellipsis">
+    
+  
+    Target
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/basemodule/">
+<span class="md-ellipsis">
+    
+  
+    BaseModule
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/core/">
+<span class="md-ellipsis">
+    
+  
+    IUKBOTCore
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item md-nav__item--nested">
+<input class="md-nav__toggle md-toggle md-toggle--indeterminate" id="__nav_2_9_7" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_9_7" id="__nav_2_9_7_label" tabindex="0">
+<span class="md-ellipsis">
+    
+  
+    Helpers
+  
+
+    
+  </span>
+<span class="md-nav__icon md-icon"></span>
+</label>
+<nav aria-expanded="false" aria-labelledby="__nav_2_9_7_label" class="md-nav" data-md-level="3">
+<label class="md-nav__title" for="__nav_2_9_7">
+<span class="md-nav__icon md-icon"></span>
+            
+  
+    Helpers
+  
+
+          </label>
+<ul class="md-nav__list" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/">
+<span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/command/">
+<span class="md-ellipsis">
+    
+  
+    Command
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/dns/">
+<span class="md-ellipsis">
+    
+  
+    DNS
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/interactsh/">
+<span class="md-ellipsis">
+    
+  
+    Interactsh
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/misc/">
+<span class="md-ellipsis">
+    
+  
+    Miscellaneous
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/web/">
+<span class="md-ellipsis">
+    
+  
+    Web
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="../../dev/helpers/wordcloud/">
+<span class="md-ellipsis">
+    
+  
+    Word Cloud
+  
+
+    
+  </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+</div>
+<div class="md-content" data-md-component="content">
+<article class="md-content__inner md-typeset">
+<h1 id="lightfuzz">Lightfuzz</h1>
+<p><em>Lightfuzz is currently an experimental feature. There WILL be false positives (and, although we'll never know - false negatives), although the submodules are being actively worked on to reduce them. If you find false positives, please help us out by opening a GitHub issue with the details!</em></p>
+<h2 id="philosophy">Philosophy</h2>
+<h3 id="what-is-lightfuzz">What is Lightfuzz?</h3>
+<p>Lightfuzz is IUKBOT's <strong>DAST (Dynamic Application Security Testing) module</strong> — a lightweight web fuzzer built directly into IUKBOT's recursive scan pipeline. It is designed to find "low-hanging fruit" type vulnerabilities without much overhead and at massive scale. Whenever IUKBOT's recon stage discovers a fuzzable parameter (<code>WEB_PARAMETER</code> event), lightfuzz takes over and runs its DAST checks against that parameter.</p>
+<h3 id="what-is-lightfuzz-not">What is Lightfuzz NOT?</h3>
+<p>Lightfuzz is not, does not attempt to be, and will never be, a replacement for a full-blown web application scanner. You should not, for example, be running Lightfuzz as a replacement for Burp Suite scanning. Burp Suite scanner will always find more (even though we can find a few things it can't).</p>
+<p>It will also not help you <em>exploit</em> what it finds. Its job is to point out likely issues and then pass them off to you. A great deal of the overhead with traditional scanners comes in the confirmation phase, or in testing exploitation payloads.</p>
+<p>So for example, Lightfuzz may detect an XSS vulnerability for you. But it's NOT going to help you figure out which tag you need to use to get around a security filter, or give you any kind of a final payload. It's simply going to tell you that the contents of a given GET parameter are being reflected and that it was able to render an unmodified HTML tag. The rest is up to you.</p>
+<h3 id="false-positives">False Positives</h3>
+<p>Significant work has gone into minimizing false positives. However, due to the nature of how Lightfuzz works, they are a reality. Random hiccups in network connectivity can cause them in some cases, odd WAF behavior can account for others.</p>
+<p>If you see a false positive that you feel is occurring too often or could easily be prevented, please open a GitHub issue and we will take a look!</p>
+<h2 id="findings-severity-and-confidence">Findings, Severity, and Confidence</h2>
+<p>All lightfuzz output is emitted as <code>FINDING</code> events. Each finding has two key attributes: <strong>severity</strong> and <strong>confidence</strong>.</p>
+<h3 id="severity">Severity</h3>
+<p>Severity represents how bad the issue is <em>if it's real</em>. Levels, from worst to least:</p>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CRITICAL</strong></td>
+<td>Full system compromise likely (e.g., command injection, SSTI)</td>
+</tr>
+<tr>
+<td><strong>HIGH</strong></td>
+<td>Significant security impact (e.g., SQL injection, SSRF, path traversal, unsafe deserialization)</td>
+</tr>
+<tr>
+<td><strong>MEDIUM</strong></td>
+<td>Moderate impact, often client-side (e.g., XSS, ESI)</td>
+</tr>
+<tr>
+<td><strong>LOW</strong></td>
+<td>Minor or limited-scope issue</td>
+</tr>
+<tr>
+<td><strong>INFO</strong></td>
+<td>Interesting observation, not directly exploitable (e.g., cryptographic parameter detected)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="confidence">Confidence</h3>
+<p>Confidence represents how sure lightfuzz is that the finding is real, independent of severity. This is critical for triaging results — a HIGH-severity finding with LOW confidence needs manual verification, while a CRITICAL-severity finding with CONFIRMED confidence is almost certainly real.</p>
+<table>
+<thead>
+<tr>
+<th>Confidence</th>
+<th>Indicator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CONFIRMED</strong></td>
+<td>🟣</td>
+<td>Out-of-band proof of exploitation</td>
+<td>Blind command injection or SSRF via HTTP interaction (Interactsh)</td>
+</tr>
+<tr>
+<td><strong>HIGH</strong></td>
+<td>🔴</td>
+<td>Deterministic detection that's hard to fake</td>
+<td>SSTI math evaluation (<code>1337*1337=1787569</code>), padding oracle</td>
+</tr>
+<tr>
+<td><strong>MEDIUM</strong></td>
+<td>🟠</td>
+<td>Context-aware detection, but not definitive</td>
+<td>SQL error strings after quote injection, XSS tag survival in reflection</td>
+</tr>
+<tr>
+<td><strong>LOW</strong></td>
+<td>🟡</td>
+<td>Heuristic detection, requires manual verification</td>
+<td>Blind SQLi timing (even with 3x confirmation), path traversal divergence, deserialization error changes</td>
+</tr>
+</tbody>
+</table>
+<p>When reviewing lightfuzz output, consider both dimensions together. A <code>CRITICAL</code> severity / <code>CONFIRMED</code> confidence finding (like OOB command injection) is something to act on immediately. A <code>HIGH</code> severity / <code>LOW</code> confidence finding (like blind SQLi timing) is worth investigating but may be a false positive.</p>
+<h2 id="submodules">Submodules</h2>
+<p>Lightfuzz is divided into numerous "submodules". These would typically be run all together, but they can be configured to be run individually or in any desired configuration. This would be done with the aid of a <code>preset</code>, more on those in a moment.</p>
+<h3 id="cmdi-command-injection"><code>cmdi</code> (Command Injection)</h3>
+<ul>
+<li>Finds output-based and blind out-of-band (via <code>Interactsh</code>) command injections</li>
+</ul>
+<h3 id="crypto-cryptography"><code>crypto</code> (Cryptography)</h3>
+<ul>
+<li>Identifies cryptographic parameters that have a tangible effect on the application</li>
+<li>Can identify padding oracle vulnerabilities</li>
+<li>Can identify hash length extension vulnerabilities</li>
+</ul>
+<h3 id="path-path-traversal"><code>path</code> (Path Traversal)</h3>
+<ul>
+<li>Can find arbitrary file read / local-file include vulnerabilities, based on relative path traversal or with absolute paths</li>
+</ul>
+<h3 id="serial-deserialization"><code>serial</code> (Deserialization)</h3>
+<ul>
+<li>Can identify the active deserialization of a variety of deserialization types across several platforms</li>
+</ul>
+<h3 id="sqli-sql-injection"><code>sqli</code> (SQL Injection)</h3>
+<ul>
+<li>Error Based SQLi Detection</li>
+<li>Blind time-delay SQLi Detection</li>
+</ul>
+<h3 id="ssti-server-side-template-injection"><code>ssti</code> (Server-side Template Injection)</h3>
+<ul>
+<li>Can find basic server-side template injection</li>
+</ul>
+<h3 id="xss-cross-site-scripting"><code>xss</code> (Cross-site Scripting)</h3>
+<ul>
+<li>Can find a variety of XSS types, across several different contexts (between-tags, attribute, Javascript-based)</li>
+</ul>
+<h3 id="esi-edge-side-includes"><code>esi</code> (Edge Side Includes)</h3>
+<ul>
+<li>Detects Edge Side Include processing</li>
+</ul>
+<h3 id="ssrf-server-side-request-forgery"><code>ssrf</code> (Server-Side Request Forgery)</h3>
+<ul>
+<li>Detects SSRF vulnerabilities via out-of-band DNS/HTTP interactions using Interactsh</li>
+</ul>
+<h2 id="submodule-details">Submodule Details</h2>
+<h3 id="cmdi-command-injection_1"><code>cmdi</code> — Command Injection</h3>
+<p>Detects OS command injection via two techniques:</p>
+<p><strong>Echo Canary Detection</strong> (CRITICAL severity, MEDIUM confidence): Injects command delimiters (<code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>&amp;</code>, <code>|</code>) combined with an <code>echo</code> command containing a random numeric canary. If the canary appears in the response <em>without</em> the word "echo" (ruling out simple reflection), injection is indicated. A false-positive probe (<code>AAAA</code>) is sent first — if the canary appears with that delimiter, the test aborts since the application is just reflecting input.</p>
+<p><strong>Blind OOB via Interactsh</strong> (CRITICAL severity, CONFIRMED confidence): Injects <code>nslookup</code> commands pointed at unique Interactsh subdomains. If a DNS interaction is received, command execution is confirmed out-of-band. This is the highest-confidence detection lightfuzz can produce. Requires Interactsh to be enabled (it is by default).</p>
+<h3 id="sqli-sql-injection_1"><code>sqli</code> — SQL Injection</h3>
+<p>Detects SQL injection via two techniques:</p>
+<p><strong>Error-based Detection</strong> (HIGH severity, MEDIUM confidence): Injects a single quote (<code>'</code>) and compares the response against a list of known SQL error strings (e.g., "error in your SQL syntax", "Unterminated string literal"). Also performs a differential test: if a single quote changes the status code but two single quotes (<code>''</code>) produce a <em>different</em> status code, it suggests the quotes are being parsed as SQL syntax rather than just rejected.</p>
+<p><strong>Blind Time-delay Detection</strong> (HIGH severity, LOW confidence): Sends database-specific sleep payloads (PostgreSQL <code>pg_sleep</code>, MySQL <code>SLEEP</code>, Oracle <code>DBMS_LOCK.SLEEP</code>, MSSQL <code>WAITFOR DELAY</code>) with a 5-second delay. Measures response time against a baseline average of two normal requests. Requires 3 consecutive confirmations within an acceptable margin (1.5s) to report — even a single miss aborts the test for that payload. Despite the triple confirmation, timing-based detection is inherently loud, hence the LOW confidence.</p>
+<h3 id="xss-cross-site-scripting_1"><code>xss</code> — Cross-Site Scripting</h3>
+<p>Detects reflected XSS across multiple injection contexts. All XSS findings are MEDIUM severity, MEDIUM confidence.</p>
+<p><strong>Step 1 — Reflection Check</strong>: Sends a random 8-character alphanumeric string. If it doesn't appear in the response, the parameter doesn't reflect and XSS testing is skipped entirely. Parameters from <code>paramminer_getparams</code> without an <code>http-reflection</code> tag are also skipped.</p>
+<p><strong>Step 2 — Context Detection</strong>: Determines where in the HTML the reflection occurs:</p>
+<ul>
+<li><strong>Between tags</strong>: <code>&lt;tag&gt;REFLECTION&lt;/tag&gt;</code></li>
+<li><strong>In tag attribute</strong>: <code>&lt;tag attr="REFLECTION"&gt;</code></li>
+<li><strong>In JavaScript</strong>: <code>&lt;script&gt;var x = 'REFLECTION'&lt;/script&gt;</code></li>
+</ul>
+<p><strong>Step 3 — Context-Specific Payloads</strong>:</p>
+<ul>
+<li><em>Between tags</em>: Tests whether HTML tags survive unmodified by injecting <code>&lt;z&gt;</code>, <code>&lt;svg&gt;</code>, and <code>&lt;img&gt;</code> tags. The <code>z</code> tag is arbitrary and less likely to be blocked by filters.</li>
+<li><em>Tag attribute</em>: Tests quote escaping (<code>"z</code>), auto-quoting behavior, and <code>javascript:</code> scheme injection in form actions.</li>
+<li><em>JavaScript</em>: First tries <code>&lt;/script&gt;&lt;script&gt;...&lt;/script&gt;</code> tag breaking. If that fails, determines the quote context (single or double) and tests escape-the-escape-character techniques (<code>\'</code> → <code>\\'</code>).</li>
+</ul>
+<p>Lightfuzz can often detect through WAFs since it does not attempt to construct full exploitation payloads.</p>
+<h3 id="path-path-traversal_1"><code>path</code> — Path Traversal</h3>
+<p>Detects arbitrary file read / local file inclusion via two techniques:</p>
+<p><strong>Relative Path Traversal</strong> (HIGH severity, LOW confidence): The core technique is a single-dot vs. double-dot differential. If <code>./a/../VALUE</code> returns the same response as the original value (single dot is a no-op) but <code>../a/../VALUE</code> returns a <em>different</em> response (double dot changes the resolved path), it indicates real path manipulation. This is tested across 8 encoding variants:</p>
+<ul>
+<li>No encoding (with and without leading slash)</li>
+<li>URL encoding (with and without leading slash)</li>
+<li>Non-recursive stripping bypass (<code>....//</code>)</li>
+<li>Double URL encoding</li>
+<li>Start-of-path validation bypass (preserves original directory prefix)</li>
+</ul>
+<p>Each variant requires <strong>4 confirmations</strong> across 5 iterations (one failure tolerated after the first success). WAF responses containing "The requested URL was rejected" are filtered out. Despite the multiple confirmations, this remains LOW confidence because response divergence can have non-traversal explanations.</p>
+<p><strong>Absolute Path Detection</strong> (HIGH severity, MEDIUM confidence): Directly requests known file paths (<code>/etc/passwd</code>, <code>c:\windows\win.ini</code>) and checks for expected content strings (<code>daemon:x:</code>, <code>; for 16-bit app support</code>). Also tests null byte extension bypass (<code>%00.png</code>). Higher confidence because matching specific file content is much harder to explain away.</p>
+<h3 id="ssti-server-side-template-injection_1"><code>ssti</code> — Server-Side Template Injection</h3>
+<p>Detects template injection via arithmetic evaluation. All SSTI findings are HIGH severity, HIGH confidence.</p>
+<p>Sends the expression <code>1337*1337</code> across multiple template syntaxes:</p>
+<ul>
+<li><code>&lt;%= 1337*1337 %&gt;</code> (ERB/ASP, plus URL-encoded variant)</li>
+<li><code>${1337*1337}</code> (EL/Freemarker, plus URL-encoded variant)</li>
+<li><code>1,787{{z}},569</code> (Jinja2/Twig — if <code>{{z}}</code> is stripped, it becomes <code>1,787,569</code>)</li>
+</ul>
+<p>If the response contains <code>1787569</code> (or <code>1,787,569</code>), the expression was evaluated server-side. This is a HIGH confidence detection because it's very unlikely for the exact product of two arbitrary numbers to appear in a response by coincidence.</p>
+<h3 id="crypto-cryptography-probe"><code>crypto</code> — Cryptography Probe</h3>
+<p>Identifies cryptographic parameters and probes for cryptographic vulnerabilities. This submodule has several stages with varying confidence levels.</p>
+<p><strong>Stage 0 — Keystream Reuse / Many-Time-Pad</strong> (HIGH/CONFIRMED to MEDIUM/MEDIUM; zero HTTP requests): A cross-value passive check that runs <em>before</em> the entropy gate. When a stream cipher reuses a single keystream across multiple encryptions (no IV, fixed key — a common homebrew mistake), XOR-ing any two ciphertexts yields the XOR of their plaintexts. For natural-language or identifier plaintexts that share a prefix, the result begins with a run of zero bytes — mathematically impossible under correct encryption.</p>
+<p>The detector gathers candidate ciphertexts from the parameter's own value plus every value in <code>additional_params</code> (sibling form fields) and <code>same_param_values</code> (other observed values for the same parameter across a single page, e.g. sort links with distinct hex-encoded keys). It decodes each via the existing <code>format_agnostic_decode()</code> helper, pairwise-XORs them, and scores the result:</p>
+<ul>
+<li><strong>HIGH / CONFIRMED</strong> — a leading run of ≥ 5 zero bytes (two plaintexts share their first 5+ bytes; impossible under correct encryption with fresh IVs)</li>
+<li><strong>HIGH / HIGH</strong> — a 3-4 byte zero run, or ≥ 95% of XOR bytes fall in the <code>[0x00, 0x60]</code> "printable-ASCII XOR printable-ASCII" range</li>
+<li><strong>MEDIUM / MEDIUM</strong> — ≥ 90% ASCII-XOR-ASCII bytes but no zero-run</li>
+</ul>
+<p>This stage bypasses the entropy gate (Stage 1) because the short ASCII plaintexts most vulnerable to this misuse often produce ciphertext below the 4.5-bit threshold the gate would otherwise filter out.</p>
+<p><strong>Stage 1 — Cryptanalysis Gate</strong>: Checks if the parameter value is likely encrypted by calculating Shannon entropy (threshold: 4.5) and whether its decoded length is a multiple of 8 (suggesting a block cipher). If entropy is below threshold, all per-value tests are skipped (Stage 0's cross-value check has already run).</p>
+<p><strong>Stage 2 — Response Divergence</strong> (INFO severity, LOW confidence): Performs byte-level manipulations (truncation and single-byte mutation) and compares responses against both the baseline and an arbitrary garbage value. If the manipulated ciphertext produces a <em>different</em> response from both the original <em>and</em> garbage input, the parameter likely drives a real cryptographic operation.</p>
+<p><strong>Stage 3 — Error String Detection</strong> (INFO severity, LOW confidence): Scans manipulation responses for cryptographic error messages using YARA rules (e.g., "padding is invalid", "invalid mac", "OpenSSL Error"). Errors present in the baseline are filtered out to avoid false positives.</p>
+<p><strong>Stage 4 — Padding Oracle</strong> (HIGH severity, HIGH confidence): If a block cipher is suspected, performs a targeted padding oracle test. Constructs a crafted ciphertext with a null IV block and iterates through all 256 possible last-byte values. A true padding oracle produces a small number of differing responses (1 up to block_size, since multi-byte padding values like <code>\x02\x02</code> can also produce valid padding if the intermediate bytes happen to align). To avoid false positives from servers that reflect or reveal submitted/decrypted values, probe values are stripped from both responses before comparison, and small character-level differences (≤5 chars in equal-length responses) are tolerated. Handles the edge case where the baseline byte is the correct padding byte (1/255 chance) by retrying with a different baseline.</p>
+<p><strong>Stage 5 — Hash Length Extension</strong> (INFO severity, LOW confidence): If the parameter value matches a known hash length (MD5/SHA-1/SHA-256/SHA-384/SHA-512), checks whether modifying <em>other</em> parameters on the same request causes the hash parameter's response to change — suggesting those parameters are inputs to the hash, which could enable length extension attacks.</p>
+<h3 id="serial-unsafe-deserialization"><code>serial</code> — Unsafe Deserialization</h3>
+<p>Detects active deserialization of serialized objects. All deserialization findings are HIGH severity, LOW confidence.</p>
+<p>Tests three encoding families (base64, hex, PHP raw) against control baselines crafted to <em>not</em> be valid serialized objects. For each family, sends known serialized payloads across multiple platforms:</p>
+<ul>
+<li><strong>Base64</strong>: PHP, Java (Boolean, String, OptionalDataException), .NET, Ruby</li>
+<li><strong>Hex</strong>: Java, Java OptionalDataException, .NET</li>
+<li><strong>PHP Raw</strong>: PHP array</li>
+</ul>
+<p>Two detection methods:</p>
+<ul>
+<li><strong>Error Resolution</strong>: If the control baseline returns a non-200 status but the serialized payload returns 200 (excluding common error pages like "Internal Server Error"), the application likely recognized and processed the serialized data.</li>
+<li><strong>Differential Error Analysis</strong>: If the response is a 500 (or a 200 with body changes), checks for deserialization-specific error strings like <code>java.io.optionaldataexception</code> or <code>cannot cast java.lang.string</code> that weren't present in the baseline.</li>
+</ul>
+<p>Only runs on parameters whose existing values look potentially serialized (base64, hex, or PHP serialization prefixes), or on empty parameters.</p>
+<h3 id="esi-edge-side-includes_1"><code>esi</code> — Edge Side Includes</h3>
+<p>Detects ESI processing. ESI findings are MEDIUM severity, HIGH confidence.</p>
+<p>Sends the payload <code>AA&lt;!--esi--&gt;BB&lt;!--esx--&gt;CC</code>. If the server processes ESI tags, the <code>&lt;!--esi--&gt;</code> comment is removed (it's a valid ESI directive) while <code>&lt;!--esx--&gt;</code> is left alone (not a valid directive). The expected detection string is <code>AABB&lt;!--esx--&gt;CC</code>. This is a clean differential test — the only explanation for selective comment removal is active ESI processing.</p>
+<h3 id="ssrf-server-side-request-forgery_1"><code>ssrf</code> — Server-Side Request Forgery</h3>
+<p>Detects SSRF vulnerabilities via out-of-band interaction. SSRF findings are HIGH severity, with confidence depending on the interaction type (CONFIRMED for HTTP, MEDIUM for DNS-only).</p>
+<p>Injects URLs pointing to unique Interactsh subdomains as parameter values. Three URL variants are tested for each parameter:</p>
+<ul>
+<li><code>http://TAG.interactsh-domain</code> — explicit HTTP scheme</li>
+<li><code>https://TAG.interactsh-domain</code> — explicit HTTPS scheme</li>
+<li><code>TAG.interactsh-domain</code> — bare domain (for cases where the server prepends a scheme)</li>
+</ul>
+<p>If the server fetches the injected URL, the resulting DNS or HTTP interaction is detected out-of-band via Interactsh. HTTP interactions are CONFIRMED confidence (the server made a full HTTP request), while DNS-only interactions are MEDIUM confidence (DNS resolution occurred, but the server may not have completed the request). Requires Interactsh to be enabled (it is by default).</p>
+<h2 id="waf-handling">WAF Handling</h2>
+<p><code>avoid_wafs</code> controls what lightfuzz does with targets tagged <code>waf</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>always</code></td>
+<td>Skip WAF-protected targets entirely</td>
+</tr>
+<tr>
+<td><code>try_bypasses</code> (default)</td>
+<td>Ask the <code>nowafpls</code> helper whether the WAF blocks payloads in the request body, and whether padding the body gets past it. POST body and JSON parameters are fuzzed with padding if it does, unpadded if the WAF isn't blocking them, and skipped otherwise. Cookie and header parameters are skipped, since they have no body to pad. GET parameters are skipped too, unless <code>try_get_as_post</code> is on (as in <code>lightfuzz-heavy</code> and <code>lightfuzz-xss</code>), in which case they are retested as POST bodies and handled like POST parameters above.</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>Fuzz every parameter on WAF-protected targets, whatever the probe finds. POST body and JSON parameters are still padded where <code>nowafpls</code> finds padding gets past the WAF.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="presets">Presets</h2>
+<p>Lightfuzz comes with pre-defined presets. Unless you really know IUKBOT inside and out, we recommend using one of them. This is because Lightfuzz needs to change several important IUKBOT settings to work correctly, including:</p>
+<ul>
+<li>Setting <code>url_querystring_remove</code> to False. By default, IUKBOT strips away querystrings, so in order to fuzz GET parameters, that default has to be disabled.</li>
+<li>Enabling complementary modules. Specifically, <code>hunt</code> and <code>reflected_parameters</code> can be useful companion modules when <code>WEB_PARAMETER</code> events are being emitted.</li>
+</ul>
+<p>If you don't want to dive into those details, here are the built-in preset options.</p>
+<h3 id="-p-lightfuzz-light"><code>-p lightfuzz-light</code></h3>
+<p>The most minimal option. Best for running alongside larger scans with minimal overhead.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Submodules</strong></td>
+<td><code>path</code>, <code>sqli</code>, <code>xss</code> only</td>
+</tr>
+<tr>
+<td><strong>Companion modules</strong></td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>POST fuzzing</strong></td>
+<td>Disabled</td>
+</tr>
+<tr>
+<td><strong>WAF avoidance</strong></td>
+<td>On (<code>avoid_wafs: always</code>): WAF-protected targets are skipped</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-p-lightfuzz"><code>-p lightfuzz</code></h3>
+<p>The default starting point. If you're not sure which to use, start here.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Submodules</strong></td>
+<td>All 9 (<code>cmdi</code>, <code>crypto</code>, <code>path</code>, <code>serial</code>, <code>sqli</code>, <code>ssti</code>, <code>xss</code>, <code>esi</code>, <code>ssrf</code>)</td>
+</tr>
+<tr>
+<td><strong>Companion modules</strong></td>
+<td><code>badsecrets</code>, <code>hunt</code>, <code>reflected_parameters</code></td>
+</tr>
+<tr>
+<td><strong>POST fuzzing</strong></td>
+<td>Disabled, but <code>try_post_as_get</code> is on (POST params retested as GET)</td>
+</tr>
+<tr>
+<td><strong>WAF avoidance</strong></td>
+<td>Try bypasses (<code>avoid_wafs: try_bypasses</code>): see <a href="#waf-handling">WAF Handling</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="-p-lightfuzz-heavy"><code>-p lightfuzz-heavy</code></h3>
+<p>Everything in <code>lightfuzz</code>, plus:</p>
+<table>
+<thead>
+<tr>
+<th>Added setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Param Miner</strong></td>
+<td><code>paramminer_headers</code>, <code>paramminer_getparams</code>, <code>paramminer_cookies</code> — brute-force discovery of hidden parameters</td>
+</tr>
+<tr>
+<td><strong>POST fuzzing</strong></td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td><strong><code>try_get_as_post</code></strong></td>
+<td>On — GET params are also retested as POST</td>
+</tr>
+<tr>
+<td><strong><code>robots.txt</code></strong></td>
+<td>Parsed for additional URL discovery</td>
+</tr>
+</tbody>
+</table>
+<h3 id="-p-lightfuzz-max"><code>-p lightfuzz-max</code></h3>
+<p>Everything in <code>lightfuzz-heavy</code>, plus:</p>
+<table>
+<thead>
+<tr>
+<th>Added setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>WAF avoidance</strong></td>
+<td>Off (<code>avoid_wafs: never</code>): every parameter on WAF-protected targets is fuzzed, and request bodies are still padded where padding gets past the WAF</td>
+</tr>
+<tr>
+<td><strong>Query string collapsing</strong></td>
+<td>Off — each unique parameter-value pair is fuzzed individually instead of deduplicating by parameter name</td>
+</tr>
+<tr>
+<td><strong>Force common headers</strong></td>
+<td>On — headers like <code>X-Forwarded-For</code> are fuzzed even if not observed on the target</td>
+</tr>
+<tr>
+<td><strong>Speculate params</strong></td>
+<td>On — potential parameters are extracted from JSON/XML response bodies</td>
+</tr>
+</tbody>
+</table>
+<p>These settings significantly increase scan time and traffic. Not recommended for routine scanning.</p>
+<h3 id="-p-lightfuzz-xss"><code>-p lightfuzz-xss</code></h3>
+<p>A focused preset for XSS hunting only. Demonstrates how to build a single-submodule preset.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Submodules</strong></td>
+<td><code>xss</code> only</td>
+</tr>
+<tr>
+<td><strong>Companion modules</strong></td>
+<td><code>paramminer_getparams</code>, <code>reflected_parameters</code></td>
+</tr>
+<tr>
+<td><strong>POST fuzzing</strong></td>
+<td>Enabled, and <code>try_get_as_post</code> is on (GET params retested as POST)</td>
+</tr>
+<tr>
+<td><strong>Query string collapsing</strong></td>
+<td>Off</td>
+</tr>
+<tr>
+<td><strong>WAF avoidance</strong></td>
+<td>Try bypasses (<code>avoid_wafs: try_bypasses</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="spider-preset">Spider Preset</h3>
+<p>We <em>strongly</em> recommend running Lightfuzz with the spider enabled, as this will dramatically increase the number of parameters discovered. If you don't, you will see a warning reminding you.</p>
+<p>Enable the spider by adding either the <code>spider</code> or <code>spider-heavy</code> preset:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot -p lightfuzz spider -t targets.txt
+</code></pre></div>
+<h2 id="usage">Usage</h2>
+<p>With presets in mind, usage is simple:</p>
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot -p lightfuzz spider -t targets.txt
+</code></pre></div>
+<p>All output from Lightfuzz will be <code>FINDING</code> events, each with a severity and confidence level. Focus your triage on confidence first — CONFIRMED and HIGH confidence findings are the most actionable, while LOW confidence findings should be treated as leads requiring manual verification.</p>
+<h3 id="selecting-specific-submodules">Selecting Specific Submodules</h3>
+<p>If you want a specific submodule, you can make your own preset adjusting the <code>modules.lightfuzz.enabled_submodules</code> setting, or do so via the command line:</p>
+<p>Just XSS:
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot -p lightfuzz -t targets.txt -c modules.lightfuzz.enabled_submodules=[xss]
+</code></pre></div></p>
+<p>XSS and SQLi:
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot -p lightfuzz -t targets.txt -c modules.lightfuzz.enabled_submodules=[xss,sqli]
+</code></pre></div></p>
+<h2 id="http-method-switching">HTTP Method Switching</h2>
+<p>Two options are available to test parameters across HTTP methods:</p>
+<ul>
+<li><strong><code>try_post_as_get</code></strong>: For each <code>POSTPARAM</code> discovered, also fuzz it as a <code>GETPARAM</code>. This catches cases where a parameter accepted via POST is also accepted via GET, which may bypass server-side protections that only apply to one method.</li>
+<li><strong><code>try_get_as_post</code></strong>: For each <code>GETPARAM</code> discovered, also fuzz it as a <code>POSTPARAM</code>. This catches cases where GET parameters are also accepted in POST bodies, potentially with different security controls.</li>
+</ul>
+<p>These options are disabled by default. When enabled, findings from converted parameters will be annotated with their original method (e.g., "converted from POSTPARAM") in the finding description.</p>
+<p>This is useful because web frameworks often accept parameters from multiple sources, but security filters (WAFs, input validation) may only apply to the originally intended method.</p>
+<p>Enable via config:
+<div class="highlight" style="background: #0d1117"><pre style="line-height: 125%;"><span></span><code>iukbot -p lightfuzz -t targets.txt -c modules.lightfuzz.try_post_as_get=true modules.lightfuzz.try_get_as_post=true
+</code></pre></div></p>
+</article>
+</div>
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+</div>
+</main>
+<footer class="md-footer">
+<div class="md-footer-meta md-typeset">
+<div class="md-footer-meta__inner md-grid">
+<div class="md-copyright">
+<div class="md-copyright__highlight">
+      Copyright © 2026 Iqbal Uddin Khan. Modified fork of BBOT by Black Lantern Security. Licensed under AGPLv3.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" rel="noopener" target="_blank">
+      Material for MkDocs
+    </a>
+</div>
+<div class="md-social">
+<a class="md-social__link" href="https://github.com/iqbalsound/iukbot" rel="noopener" target="_blank" title="github.com">
+<svg viewbox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<div class="md-dialog" data-md-component="dialog">
+<div class="md-dialog__inner md-typeset"></div>
+</div>
+<script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "content.tooltips", "navigation.tabs", "navigation.sections", "navigation.expand", "toc.integrate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+<script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+<script src="../../javascripts/tablesort.js"></script>
+<script src="../../javascripts/tablesort.min.js"></script>
+<script src="../../javascripts/vega@5.js"></script>
+<script src="../../javascripts/vega-lite@5.js"></script>
+<script src="../../javascripts/vega-embed@6.js"></script>
+</body>
+</html>
